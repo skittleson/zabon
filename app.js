@@ -1,0 +1,418 @@
+/* Zabon — flow, game logic, persistence. Depends on window.LESSONS /
+ * window.APP_META (lessons.js) and window.Speech (speech.js). */
+
+(function () {
+  "use strict";
+
+  var STORAGE_KEY = "zabon.v1";
+  var MAX_HEARTS = 3;
+
+  // ---------------- persistence ----------------
+
+  function defaultState() {
+    return {
+      xp: 0,
+      streak: 0,
+      lastPlayed: null,
+      completedLessons: {}
+    };
+  }
+
+  function loadState() {
+    try {
+      var raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return defaultState();
+      var parsed = JSON.parse(raw);
+      var base = defaultState();
+      base.xp = typeof parsed.xp === "number" ? parsed.xp : 0;
+      base.streak = typeof parsed.streak === "number" ? parsed.streak : 0;
+      base.lastPlayed = typeof parsed.lastPlayed === "string" ? parsed.lastPlayed : null;
+      base.completedLessons =
+        parsed.completedLessons && typeof parsed.completedLessons === "object"
+          ? parsed.completedLessons
+          : {};
+      return base;
+    } catch (e) {
+      return defaultState();
+    }
+  }
+
+  function saveState(state) {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    } catch (e) {
+      /* storage unavailable — keep playing in memory */
+    }
+  }
+
+  function todayStr() {
+    var d = new Date();
+    var m = String(d.getMonth() + 1);
+    var y = String(d.getFullYear());
+    var day = String(d.getDate());
+    if (m.length < 2) m = "0" + m;
+    if (day.length < 2) day = "0" + day;
+    return y + "-" + m + "-" + day;
+  }
+
+  function yesterdayStr() {
+    var d = new Date();
+    d.setDate(d.getDate() - 1);
+    var m = String(d.getMonth() + 1);
+    var y = String(d.getFullYear());
+    var day = String(d.getDate());
+    if (m.length < 2) m = "0" + m;
+    if (day.length < 2) day = "0" + day;
+    return y + "-" + m + "-" + day;
+  }
+
+  function awardXp(grade) {
+    var state = loadState();
+    if (grade === "good") state.xp += 10;
+    else if (grade === "ok") state.xp += 5;
+    saveState(state);
+  }
+
+  function markLessonCompleted(lessonId) {
+    var state = loadState();
+    state.completedLessons[lessonId] = true;
+    var today = todayStr();
+    if (state.lastPlayed !== today) {
+      state.streak = state.lastPlayed === yesterdayStr() ? state.streak + 1 : 1;
+      state.lastPlayed = today;
+    }
+    saveState(state);
+  }
+
+  function completedCount() {
+    return Object.keys(loadState().completedLessons).length;
+  }
+
+  // ---------------- element shortcuts ----------------
+
+  function $(id) {
+    return document.getElementById(id);
+  }
+
+  var screens = {
+    home: $("screen-home"),
+    lesson: $("screen-lesson"),
+    complete: $("screen-complete")
+  };
+
+  function showScreen(name) {
+    Object.keys(screens).forEach(function (key) {
+      screens[key].classList.toggle("active", key === name);
+    });
+    Speech.stopSpeaking();
+    window.scrollTo(0, 0);
+  }
+
+  // ---------------- speech capability ----------------
+
+  var sttOk = !!(window.Speech && window.Speech.sttAvailable);
+  var supported = !!(window.Speech && window.Speech.supported);
+
+  function renderBanners() {
+    var host = $("banners");
+    host.innerHTML = "";
+    if (!supported) {
+      var b = document.createElement("div");
+      b.className = "banner banner-error";
+      b.textContent =
+        "This browser doesn't support speech — lessons run in listen-only mode. Listen and repeat along!";
+      host.appendChild(b);
+    } else if (!sttOk) {
+      var w = document.createElement("div");
+      w.className = "banner banner-warn";
+      w.textContent =
+        "Mic recognition isn't supported in this browser — lessons switch to listen-and-repeat mode.";
+      host.appendChild(w);
+    }
+  }
+
+  // ---------------- home screen ----------------
+
+  function renderStats() {
+    var state = loadState();
+    $("stat-xp").textContent = String(state.xp);
+    $("stat-streak").textContent = String(state.streak);
+    $("stat-done").textContent = String(completedCount());
+  }
+
+  function renderLessonCards() {
+    var list = $("lesson-list");
+    list.innerHTML = "";
+    var state = loadState();
+    (window.LESSONS || []).forEach(function (lesson) {
+      var card = document.createElement("button");
+      card.type = "button";
+      card.className = "lesson-card";
+
+      var badge = document.createElement("div");
+      badge.className = "lesson-badge";
+      badge.textContent = "L" + lesson.level;
+
+      var body = document.createElement("div");
+      body.className = "lesson-card-body";
+
+      var titleRow = document.createElement("div");
+      titleRow.className = "lesson-card-title";
+      var titleText = document.createElement("span");
+      titleText.textContent = lesson.title;
+      var dariTitle = document.createElement("span");
+      dariTitle.className = "lesson-card-dari";
+      dariTitle.setAttribute("dir", "rtl");
+      dariTitle.setAttribute("lang", "fa");
+      dariTitle.textContent = lesson.dariTitle;
+      titleRow.appendChild(titleText);
+      titleRow.appendChild(dariTitle);
+
+      var desc = document.createElement("div");
+      desc.className = "lesson-card-desc";
+      desc.textContent = lesson.description;
+
+      body.appendChild(titleRow);
+      body.appendChild(desc);
+      card.appendChild(badge);
+      card.appendChild(body);
+
+      if (state.completedLessons[lesson.id]) {
+        var check = document.createElement("div");
+        check.className = "lesson-check";
+        check.textContent = "✓";
+        check.setAttribute("aria-label", "Completed");
+        card.appendChild(check);
+      }
+
+      card.addEventListener("click", function () {
+        startLesson(lesson);
+      });
+      list.appendChild(card);
+    });
+  }
+
+  function goHome() {
+    renderStats();
+    renderLessonCards();
+    showScreen("home");
+  }
+
+  // ---------------- lesson attempt state ----------------
+
+  var attempt = null; // { lesson, index, hearts, xpEarned }
+
+  function setHeartsDisplay() {
+    $("hearts").textContent = "❤️ ×" + attempt.hearts;
+  }
+
+  function setProgress() {
+    var total = attempt.lesson.items.length;
+    var done = attempt.index;
+    var pct = Math.round((done / total) * 100);
+    $("progress-fill").style.width = pct + "%";
+    var bar = document.querySelector(".progress");
+    bar.setAttribute("aria-valuenow", String(pct));
+    $("progress-label").textContent = "Item " + Math.min(done + 1, total) + " of " + total;
+  }
+
+  function showPrompt() {
+    $("item-view").hidden = false;
+    $("prompt-card").hidden = false;
+    $("fail-view").hidden = true;
+    $("feedback").hidden = true;
+    $("listen-error").hidden = true;
+    $("btn-listen").disabled = false;
+    $("btn-listen-again").hidden = true;
+    var speakBtn = $("btn-speak");
+    speakBtn.hidden = !supported;
+    speakBtn.disabled = false;
+    speakBtn.classList.remove("listening");
+    if (!sttOk) speakBtn.textContent = "I said it ✓";
+    else speakBtn.textContent = "🎤 Speak";
+    setProgress();
+    var item = attempt.lesson.items[attempt.index];
+    if (supported) {
+      // Auto-play TTS once on item start (no-op when TTS unavailable).
+      window.Speech.speak(item.dari);
+    }
+  }
+
+  function startLesson(lesson) {
+    attempt = {
+      lesson: lesson,
+      index: 0,
+      hearts: MAX_HEARTS,
+      xpEarned: 0
+    };
+    setHeartsDisplay();
+    showPrompt();
+    showScreen("lesson");
+  }
+
+  function finishLesson() {
+    markLessonCompleted(attempt.lesson.id);
+    var state = loadState();
+    $("complete-xp").textContent =
+      "+" + attempt.xpEarned + " XP this lesson · " + state.xp + " XP total";
+    $("complete-streak").textContent = "🔥 " + state.streak + "-day streak";
+    attempt = null;
+    showScreen("complete");
+  }
+
+  // ---------------- grading & feedback ----------------
+
+  var GRADE_BANNERS = {
+    good: { text: "✅ آفرین!", cls: "grade-good" },
+    ok: { text: "👍 نزدیک بود — almost!", cls: "grade-ok" },
+    bad: { text: "❌ دوباره — try to hear it again", cls: "grade-bad" }
+  };
+
+  function handleResult(grade) {
+    var item = attempt.lesson.items[attempt.index];
+
+    // XP is awarded per item at grade time.
+    if (grade !== "bad") {
+      awardXp(grade);
+      if (grade === "good") attempt.xpEarned += 10;
+      else if (grade === "ok") attempt.xpEarned += 5;
+    }
+
+    // Reveal feedback panel.
+    $("prompt-card").hidden = true;
+    $("feedback").hidden = false;
+    var banner = $("grade-banner");
+    var info = GRADE_BANNERS[grade];
+    banner.textContent = info.text;
+    banner.className = "grade-banner " + info.cls;
+    $("fb-dari").textContent = item.dari;
+    $("fb-roman").textContent = item.roman;
+    $("fb-english").textContent = item.english;
+    $("btn-listen-again").hidden = grade !== "bad";
+    $("btn-continue").focus();
+
+    if (grade === "bad") {
+      attempt.hearts -= 1;
+      setHeartsDisplay();
+      if (attempt.hearts <= 0) {
+        showFailScreen();
+        return;
+      }
+    }
+  }
+
+  function showFailScreen() {
+    $("item-view").hidden = true;
+    $("fail-view").hidden = false;
+    $("btn-retry").focus();
+  }
+
+  function advance() {
+    attempt.index += 1;
+    if (attempt.index >= attempt.lesson.items.length) {
+      finishLesson();
+    } else {
+      showPrompt();
+    }
+  }
+
+  // ---------------- listening errors ----------------
+
+  function listenErrorMessage(code) {
+    switch (code) {
+      case "not-allowed":
+        return "Microphone access was blocked. Allow the mic in your browser settings, then try again.";
+      case "no-speech":
+        return "Didn't hear anything — try again.";
+      case "audio-capture":
+        return "No microphone found. Plug one in or check your audio settings, then try again.";
+      case "network":
+        return "Network problem reaching the speech service. Check your connection and try again.";
+      default:
+        return "Something went wrong. Give it another try.";
+    }
+  }
+
+  function showListenError(message) {
+    var el = $("listen-error");
+    el.textContent = message;
+    el.hidden = false;
+  }
+
+  // ---------------- speak button flow ----------------
+
+  function onSpeak() {
+    if (!attempt) return;
+    var item = attempt.lesson.items[attempt.index];
+    $("listen-error").hidden = true;
+
+    // Unsupported browser: listen-only mode, every item auto "ok".
+    if (!supported) {
+      handleResult("ok");
+      return;
+    }
+    // No mic: "I said it ✓" — auto-grade "ok" without a mic call.
+    if (!sttOk) {
+      handleResult("ok");
+      return;
+    }
+
+    var speakBtn = $("btn-speak");
+    speakBtn.disabled = true;
+    speakBtn.textContent = "Listening…";
+    speakBtn.classList.add("listening");
+    window.Speech.stopSpeaking();
+
+    var opts = {};
+    if (window.APP_META && window.APP_META.locale) opts.lang = window.APP_META.locale;
+
+    window.Speech
+      .listen(opts)
+      .then(function (transcript) {
+        var result = window.Speech.score(item, transcript);
+        handleResult(result.grade);
+      })
+      .catch(function (err) {
+        speakBtn.disabled = false;
+        speakBtn.textContent = "🎤 Speak";
+        speakBtn.classList.remove("listening");
+        var code = err && err.code ? err.code : "unknown";
+        // "no-speech" must not lose a heart — just prompt to try again.
+        showListenError(listenErrorMessage(code));
+      });
+  }
+
+  // ---------------- wiring ----------------
+
+  function init() {
+    renderBanners();
+
+    $("btn-listen").addEventListener("click", function () {
+      if (!attempt) return;
+      var item = attempt.lesson.items[attempt.index];
+      window.Speech.speak(item.dari);
+    });
+
+    $("btn-listen-again").addEventListener("click", function () {
+      if (!attempt) return;
+      var item = attempt.lesson.items[attempt.index];
+      window.Speech.speak(item.dari);
+    });
+
+    $("btn-speak").addEventListener("click", onSpeak);
+    $("btn-continue").addEventListener("click", function () {
+      if (attempt) advance();
+    });
+
+    $("btn-back").addEventListener("click", goHome);
+    $("btn-retry").addEventListener("click", function () {
+      if (attempt) startLesson(attempt.lesson); // hearts reset to 3, XP kept
+    });
+    $("btn-fail-home").addEventListener("click", goHome);
+    $("btn-home").addEventListener("click", goHome);
+
+    goHome();
+  }
+
+  init();
+})();

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>زبان — Zabon</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app">
+
+    <!-- ============ HOME ============ -->
+    <section id="screen-home" class="screen active" aria-label="Lessons">
+      <header class="home-header">
+        <h1 class="app-title">زبان — Zabon</h1>
+        <p class="app-subtitle">Learn Dari by listening and speaking</p>
+      </header>
+
+      <div id="banners"></div>
+
+      <div class="stats-row" aria-label="Your progress">
+        <div class="stat">
+          <span class="stat-value" id="stat-xp">0</span>
+          <span class="stat-label">XP</span>
+        </div>
+        <div class="stat">
+          <span class="stat-value">🔥 <span id="stat-streak">0</span></span>
+          <span class="stat-label">day streak</span>
+        </div>
+        <div class="stat">
+          <span class="stat-value">✓ <span id="stat-done">0</span></span>
+          <span class="stat-label">completed</span>
+        </div>
+      </div>
+
+      <div id="lesson-list" class="lesson-list"></div>
+    </section>
+
+    <!-- ============ LESSON ============ -->
+    <section id="screen-lesson" class="screen" aria-label="Lesson">
+      <div class="lesson-topbar">
+        <button type="button" id="btn-back" class="btn-icon" aria-label="Leave lesson">✕</button>
+        <div class="progress" role="progressbar" aria-label="Lesson progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+        <div class="hearts" id="hearts" aria-label="Hearts remaining">❤️ ×3</div>
+      </div>
+
+      <div id="item-view">
+        <p class="progress-label" id="progress-label"></p>
+
+        <div class="prompt-card" id="prompt-card">
+          <p class="prompt-hint">Listen, then say what you hear.</p>
+          <button type="button" id="btn-listen" class="big-btn big-btn-listen">🔊 Listen</button>
+          <button type="button" id="btn-speak" class="big-btn big-btn-speak">🎤 Speak</button>
+          <p class="error-msg" id="listen-error" role="alert" hidden></p>
+        </div>
+
+        <div class="feedback-card" id="feedback" aria-live="polite" hidden>
+          <div class="grade-banner" id="grade-banner"></div>
+          <p class="feedback-dari" id="fb-dari" dir="rtl" lang="fa"></p>
+          <p class="feedback-roman" id="fb-roman"></p>
+          <p class="feedback-english" id="fb-english"></p>
+          <button type="button" id="btn-listen-again" class="big-btn big-btn-listen" hidden>🔊 Listen again</button>
+          <button type="button" id="btn-continue" class="big-btn big-btn-continue">Continue</button>
+        </div>
+      </div>
+
+      <div class="fail-card" id="fail-view" hidden>
+        <p class="fail-title">💔 Hearts gone — retry?</p>
+        <p class="fail-sub">You keep the XP you earned. Try the lesson again with 3 fresh hearts.</p>
+        <button type="button" id="btn-retry" class="big-btn big-btn-continue">Retry</button>
+        <button type="button" id="btn-fail-home" class="big-btn big-btn-listen">Home</button>
+      </div>
+    </section>
+
+    <!-- ============ COMPLETE ============ -->
+    <section id="screen-complete" class="screen" aria-label="Lesson complete">
+      <div class="complete-card">
+        <p class="complete-emoji">🎉</p>
+        <h2>Lesson complete!</h2>
+        <p class="complete-xp" id="complete-xp"></p>
+        <p class="complete-streak" id="complete-streak"></p>
+        <button type="button" id="btn-home" class="big-btn big-btn-continue">Back to lessons</button>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="lessons.js"></script>
+  <script src="speech.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

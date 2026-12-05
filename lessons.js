@@ -1,0 +1,84 @@
+window.APP_META = { name: "زبان — Zabon", language: "Dari", locale: "fa-AF", ttsLocales: ["fa-AF", "fa-IR"], version: 1 };
+
+window.LESSONS = [
+  {
+    id: "greetings", title: "Greetings", dariTitle: "سلام و احوال",
+    level: 1, description: "Say hello and goodbye in Dari",
+    items: [
+      { id: "g1", dari: "سلام", roman: "salām", english: "Hello" },
+      { id: "g2", dari: "صبح بخیر", roman: "subḥ bakhēr", english: "Good morning" },
+      { id: "g3", dari: "شب بخیر", roman: "šab bakhēr", english: "Good night" },
+      { id: "g4", dari: "خداحافظ", roman: "xodā ḥāfez", english: "Goodbye" },
+      { id: "g5", dari: "خوش آمدید", roman: "xuš āmadīd", english: "Welcome" },
+      { id: "g6", dari: "السلام علیکم", roman: "assalāmu ʿalaykum", english: "Peace be upon you (formal hello)" }
+    ]
+  },
+  {
+    id: "polite", title: "Be polite", dariTitle: "ادب",
+    level: 1, description: "Please, thanks, and okay",
+    items: [
+      { id: "p1", dari: "ممنون", roman: "mamnun", english: "Thank you" },
+      { id: "p2", dari: "خواهش می‌کنم", roman: "xāheš mikonam", english: "You're welcome" },
+      { id: "p3", dari: "لطفاً", roman: "lotfan", english: "Please" },
+      { id: "p4", dari: "ببخشید", roman: "bebakhshid", english: "Excuse me / I'm sorry" },
+      { id: "p5", dari: "چشم", roman: "chashm", english: "Okay, I will do it" },
+      { id: "p6", dari: "زنده باشید", roman: "zinda bāšid", english: "Long live you (a warm thanks)" }
+    ]
+  },
+  {
+    id: "introduce", title: "Introduce yourself", dariTitle: "معرفی خود",
+    level: 2, description: "Your name and where you're from",
+    items: [
+      { id: "i1", dari: "خوشوقتم", roman: "xušvaqtam", english: "Nice to meet you" },
+      { id: "i2", dari: "من افغان هستم", roman: "man Afghān hastam", english: "I am Afghan" },
+      { id: "i3", dari: "شما اهل کجا هستید؟", roman: "šomā ahl-e kojā hastīd", english: "Where are you from?" },
+      { id: "i4", dari: "من از کابل هستم", roman: "man az Kābul hastam", english: "I am from Kabul" },
+      { id: "i5", dari: "اسم شما چیست؟", roman: "ism-e šomā čist", english: "What is your name?" },
+      { id: "i6", dari: "من بیست ساله هستم", roman: "man bist sāla hastam", english: "I am twenty years old" }
+    ]
+  },
+  {
+    id: "numbers", title: "Numbers & yes/no", dariTitle: "اعداد",
+    level: 2, description: "Count to five and answer yes or no",
+    items: [
+      { id: "n1", dari: "یک", roman: "yak", english: "One" },
+      { id: "n2", dari: "دو", roman: "du", english: "Two" },
+      { id: "n3", dari: "سه", roman: "se", english: "Three" },
+      { id: "n4", dari: "چهار", roman: "chahār", english: "Four" },
+      { id: "n5", dari: "پنج", roman: "panš", english: "Five" },
+      { id: "n6", dari: "بله", roman: "bale", english: "Yes" },
+      { id: "n7", dari: "نه", roman: "na", english: "No" },
+      { id: "n8", dari: "خوب", roman: "khōb", english: "Good" }
+    ]
+  },
+  {
+    id: "family", title: "Family", dariTitle: "خانواده",
+    level: 3, description: "Talk about your family",
+    items: [
+      { id: "f1", dari: "پدر", roman: "pedar", english: "Father" },
+      { id: "f2", dari: "مادر", roman: "mādar", english: "Mother" },
+      { id: "f3", dari: "برادر", roman: "barādar", english: "Brother" },
+      { id: "f4", dari: "خواهر", roman: "xāhar", english: "Sister" },
+      { id: "f5", dari: "بچه", roman: "bacca", english: "Child" },
+      { id: "f6", dari: "همسر", roman: "hamsar", english: "Spouse" },
+      { id: "f7", dari: "خاندان", roman: "khāndān", english: "Family" },
+      { id: "f8", dari: "دختر", roman: "doxter", english: "Daughter" }
+    ]
+  },
+  {
+    id: "food", title: "Food & drink", dariTitle: "غذا و نوشیدنی",
+    level: 3, description: "Bread, tea, and being hungry",
+    items: [
+      { id: "e1", dari: "نان", roman: "nān", english: "Bread" },
+      { id: "e2", dari: "آب", roman: "āb", english: "Water" },
+      { id: "e3", dari: "چای", roman: "chāy", english: "Tea" },
+      { id: "e4", dari: "برنجی", roman: "burjānī", english: "Rice (the dish)" },
+      { id: "e5", dari: "گوشت", roman: "gušt", english: "Meat" },
+      { id: "e6", dari: "میوه", roman: "mēwa", english: "Fruit" },
+      { id: "e7", dari: "سیب", roman: "sēb", english: "Apple" },
+      { id: "e8", dari: "گرسنه", roman: "gurna", english: "Hungry" },
+      { id: "e9", dari: "تشنه", roman: "tišna", english: "Thirsty" },
+      { id: "e10", dari: "نوش جان", roman: "nuše jān", english: "Enjoy your meal" }
+    ]
+  }
+];
