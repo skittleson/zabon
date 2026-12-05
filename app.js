@@ -21,7 +21,8 @@
       xp: 0,
       streak: 0,
       lastPlayed: null,
-      completedLessons: {}
+      completedLessons: {},
+      itemProgress: {}
     };
   }
 
@@ -37,6 +38,10 @@
       base.completedLessons =
         parsed.completedLessons && typeof parsed.completedLessons === "object"
           ? parsed.completedLessons
+          : {};
+      base.itemProgress =
+        parsed.itemProgress && typeof parsed.itemProgress === "object"
+          ? parsed.itemProgress
           : {};
       return base;
     } catch (e) {
@@ -77,6 +82,10 @@
     var state = loadState();
     if (grade === "good") state.xp += 10;
     else if (grade === "ok") state.xp += 5;
+    if (attempt && (grade === "good" || grade === "ok")) {
+      var itemId = attempt.lesson.items[attempt.index].id;
+      state.itemProgress[itemId] = grade;
+    }
     saveState(state);
   }
 
@@ -88,6 +97,12 @@
       state.streak = state.lastPlayed === yesterdayStr() ? state.streak + 1 : 1;
       state.lastPlayed = today;
     }
+    saveState(state);
+  }
+
+  function markSkipped(itemId) {
+    var state = loadState();
+    state.itemProgress[itemId] = "skipped";
     saveState(state);
   }
 
@@ -413,6 +428,13 @@
     });
 
     $("btn-speak").addEventListener("click", onSpeak);
+
+    $("btn-skip").addEventListener("click", function () {
+      if (!attempt) return;
+      var item = attempt.lesson.items[attempt.index];
+      markSkipped(item.id);
+      advance();
+    });
     $("btn-continue").addEventListener("click", function () {
       if (attempt) advance();
     });

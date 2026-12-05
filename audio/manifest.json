@@ -2,221 +2,316 @@
  "g1": {
   "text": "سلام",
   "file": "g1.mp3",
-  "bytes": 11232
+  "bytes": 14622,
+  "source": "iam-native",
+  "provenance": "IAM Afghanistan — Going to LOP saloon (dialogue)"
  },
  "g2": {
   "text": "صبح بخیر",
   "file": "g2.mp3",
-  "bytes": 11808
+  "bytes": 11808,
+  "source": "tts",
+  "provenance": "Microsoft Edge TTS fa-IR-DilaraNeural (synthetic fallback)"
  },
  "g3": {
   "text": "شب بخیر",
   "file": "g3.mp3",
-  "bytes": 11520
+  "bytes": 11520,
+  "source": "tts",
+  "provenance": "Microsoft Edge TTS fa-IR-DilaraNeural (synthetic fallback)"
  },
  "g4": {
   "text": "خداحافظ",
   "file": "g4.mp3",
-  "bytes": 11808
+  "bytes": 21725,
+  "source": "iam-native",
+  "provenance": "IAM Afghanistan — Shopping (dialogue)"
  },
  "g5": {
   "text": "خوش آمدید",
   "file": "g5.mp3",
-  "bytes": 11520
+  "bytes": 11520,
+  "source": "tts",
+  "provenance": "Microsoft Edge TTS fa-IR-DilaraNeural (synthetic fallback)"
  },
  "g6": {
   "text": "السلام علیکم",
   "file": "g6.mp3",
-  "bytes": 13248
+  "bytes": 13248,
+  "source": "tts",
+  "provenance": "Microsoft Edge TTS fa-IR-DilaraNeural (synthetic fallback)"
  },
  "p1": {
   "text": "ممنون",
   "file": "p1.mp3",
-  "bytes": 11232
+  "bytes": 11232,
+  "source": "tts",
+  "provenance": "Microsoft Edge TTS fa-IR-DilaraNeural (synthetic fallback)"
  },
  "p2": {
   "text": "خواهش می‌کنم",
   "file": "p2.mp3",
-  "bytes": 12240
+  "bytes": 12240,
+  "source": "tts",
+  "provenance": "Microsoft Edge TTS fa-IR-DilaraNeural (synthetic fallback)"
  },
  "p3": {
   "text": "لطفاً",
   "file": "p3.mp3",
-  "bytes": 11232
+  "bytes": 11232,
+  "source": "tts",
+  "provenance": "Microsoft Edge TTS fa-IR-DilaraNeural (synthetic fallback)"
  },
  "p4": {
   "text": "ببخشید",
   "file": "p4.mp3",
-  "bytes": 11232
+  "bytes": 11232,
+  "source": "tts",
+  "provenance": "Microsoft Edge TTS fa-IR-DilaraNeural (synthetic fallback)"
  },
  "p5": {
   "text": "چشم",
   "file": "p5.mp3",
-  "bytes": 11232
+  "bytes": 11232,
+  "source": "tts",
+  "provenance": "Microsoft Edge TTS fa-IR-DilaraNeural (synthetic fallback)"
  },
  "p6": {
   "text": "زنده باشید",
   "file": "p6.mp3",
-  "bytes": 11808
+  "bytes": 11808,
+  "source": "tts",
+  "provenance": "Microsoft Edge TTS fa-IR-DilaraNeural (synthetic fallback)"
  },
  "i1": {
   "text": "خوشوقتم",
   "file": "i1.mp3",
-  "bytes": 11232
+  "bytes": 11232,
+  "source": "tts",
+  "provenance": "Microsoft Edge TTS fa-IR-DilaraNeural (synthetic fallback)"
  },
  "i2": {
   "text": "من افغان هستم",
   "file": "i2.mp3",
-  "bytes": 13392
+  "bytes": 13392,
+  "source": "tts",
+  "provenance": "Microsoft Edge TTS fa-IR-DilaraNeural (synthetic fallback)"
  },
  "i3": {
   "text": "شما اهل کجا هستید؟",
   "file": "i3.mp3",
-  "bytes": 16272
+  "bytes": 16272,
+  "source": "tts",
+  "provenance": "Microsoft Edge TTS fa-IR-DilaraNeural (synthetic fallback)"
  },
  "i4": {
   "text": "من از کابل هستم",
   "file": "i4.mp3",
-  "bytes": 14112
+  "bytes": 14112,
+  "source": "tts",
+  "provenance": "Microsoft Edge TTS fa-IR-DilaraNeural (synthetic fallback)"
  },
  "i5": {
   "text": "اسم شما چیست؟",
   "file": "i5.mp3",
-  "bytes": 13680
+  "bytes": 13680,
+  "source": "tts",
+  "provenance": "Microsoft Edge TTS fa-IR-DilaraNeural (synthetic fallback)"
  },
  "i6": {
   "text": "من بیست ساله هستم",
   "file": "i6.mp3",
-  "bytes": 14256
+  "bytes": 14256,
+  "source": "tts",
+  "provenance": "Microsoft Edge TTS fa-IR-DilaraNeural (synthetic fallback)"
  },
  "n1": {
   "text": "یک",
   "file": "n1.mp3",
-  "bytes": 11232
+  "bytes": 12532,
+  "source": "iam-native",
+  "provenance": "IAM Afghanistan — Cleaning the house (dialogue)"
  },
  "n2": {
   "text": "دو",
   "file": "n2.mp3",
-  "bytes": 11232
+  "bytes": 10335,
+  "source": "iam-native",
+  "provenance": "IAM Afghanistan — Cooking rice (dialogue)"
  },
  "n3": {
   "text": "سه",
   "file": "n3.mp3",
-  "bytes": 11232
+  "bytes": 11232,
+  "source": "tts",
+  "provenance": "Microsoft Edge TTS fa-IR-DilaraNeural (synthetic fallback)"
  },
  "n4": {
   "text": "چهار",
   "file": "n4.mp3",
-  "bytes": 11232
+  "bytes": 12530,
+  "source": "iam-native",
+  "provenance": "IAM Afghanistan — Buying SIM card (dialogue)"
  },
  "n5": {
   "text": "پنج",
   "file": "n5.mp3",
-  "bytes": 11232
+  "bytes": 24770,
+  "source": "iam-native",
+  "provenance": "IAM Afghanistan — Listening Exercise 1.4 (isolated word)"
  },
  "n6": {
   "text": "بله",
   "file": "n6.mp3",
-  "bytes": 11232
+  "bytes": 11232,
+  "source": "tts",
+  "provenance": "Microsoft Edge TTS fa-IR-DilaraNeural (synthetic fallback)"
  },
  "n7": {
   "text": "نه",
   "file": "n7.mp3",
-  "bytes": 11232
+  "bytes": 12530,
+  "source": "iam-native",
+  "provenance": "IAM Afghanistan — Buying SIM card (dialogue)"
  },
  "n8": {
   "text": "خوب",
   "file": "n8.mp3",
-  "bytes": 11232
+  "bytes": 12114,
+  "source": "iam-native",
+  "provenance": "IAM Afghanistan — Cleaning the house (dialogue)"
  },
  "f1": {
   "text": "پدر",
   "file": "f1.mp3",
-  "bytes": 11232
+  "bytes": 11232,
+  "source": "tts",
+  "provenance": "Microsoft Edge TTS fa-IR-DilaraNeural (synthetic fallback)"
  },
  "f2": {
   "text": "مادر",
   "file": "f2.mp3",
-  "bytes": 11232
+  "bytes": 14622,
+  "source": "iam-native",
+  "provenance": "IAM Afghanistan — Cleaning the house (dialogue)"
  },
  "f3": {
   "text": "برادر",
   "file": "f3.mp3",
-  "bytes": 11232
+  "bytes": 11232,
+  "source": "tts",
+  "provenance": "Microsoft Edge TTS fa-IR-DilaraNeural (synthetic fallback)"
  },
  "f4": {
   "text": "خواهر",
   "file": "f4.mp3",
-  "bytes": 11232
+  "bytes": 11232,
+  "source": "tts",
+  "provenance": "Microsoft Edge TTS fa-IR-DilaraNeural (synthetic fallback)"
  },
  "f5": {
   "text": "بچه",
   "file": "f5.mp3",
-  "bytes": 11232
+  "bytes": 11232,
+  "source": "tts",
+  "provenance": "Microsoft Edge TTS fa-IR-DilaraNeural (synthetic fallback)"
  },
  "f6": {
   "text": "همسر",
   "file": "f6.mp3",
-  "bytes": 11232
+  "bytes": 11232,
+  "source": "tts",
+  "provenance": "Microsoft Edge TTS fa-IR-DilaraNeural (synthetic fallback)"
  },
  "f7": {
   "text": "خاندان",
   "file": "f7.mp3",
-  "bytes": 11232
+  "bytes": 20472,
+  "source": "iam-native",
+  "provenance": "IAM Afghanistan — Shopping (dialogue)"
  },
  "f8": {
   "text": "دختر",
   "file": "f8.mp3",
-  "bytes": 11232
+  "bytes": 11232,
+  "source": "tts",
+  "provenance": "Microsoft Edge TTS fa-IR-DilaraNeural (synthetic fallback)"
  },
  "e1": {
   "text": "نان",
   "file": "e1.mp3",
-  "bytes": 11232
+  "bytes": 24352,
+  "source": "iam-native",
+  "provenance": "IAM Afghanistan — Listening Exercise 1.4 (isolated word)"
  },
  "e2": {
   "text": "آب",
   "file": "e2.mp3",
-  "bytes": 11232
+  "bytes": 21426,
+  "source": "iam-native",
+  "provenance": "IAM Afghanistan — Listening Exercise 1.1 (isolated word)"
  },
  "e3": {
   "text": "چای",
   "file": "e3.mp3",
-  "bytes": 11232
+  "bytes": 17022,
+  "source": "iam-native",
+  "provenance": "IAM Afghanistan — Cooking rice (dialogue)"
  },
  "e4": {
   "text": "برنجی",
   "file": "e4.mp3",
-  "bytes": 11232
+  "bytes": 11232,
+  "source": "tts",
+  "provenance": "Microsoft Edge TTS fa-IR-DilaraNeural (synthetic fallback)"
  },
  "e5": {
   "text": "گوشت",
   "file": "e5.mp3",
-  "bytes": 11232
+  "bytes": 11232,
+  "source": "tts",
+  "provenance": "Microsoft Edge TTS fa-IR-DilaraNeural (synthetic fallback)"
  },
  "e6": {
   "text": "میوه",
   "file": "e6.mp3",
-  "bytes": 11232
+  "bytes": 11232,
+  "source": "tts",
+  "provenance": "Microsoft Edge TTS fa-IR-DilaraNeural (synthetic fallback)"
  },
  "e7": {
   "text": "سیب",
   "file": "e7.mp3",
-  "bytes": 11232
+  "bytes": 22612,
+  "source": "iam-native",
+  "provenance": "IAM Afghanistan — Listening Exercise 3.4 (isolated word)"
  },
  "e8": {
   "text": "گرسنه",
   "file": "e8.mp3",
-  "bytes": 11232
+  "bytes": 11232,
+  "source": "tts",
+  "provenance": "Microsoft Edge TTS fa-IR-DilaraNeural (synthetic fallback)"
  },
  "e9": {
   "text": "تشنه",
   "file": "e9.mp3",
-  "bytes": 11232
+  "bytes": 11232,
+  "source": "tts",
+  "provenance": "Microsoft Edge TTS fa-IR-DilaraNeural (synthetic fallback)"
  },
  "e10": {
   "text": "نوش جان",
   "file": "e10.mp3",
-  "bytes": 11232
+  "bytes": 11232,
+  "source": "tts",
+  "provenance": "Microsoft Edge TTS fa-IR-DilaraNeural (synthetic fallback)"
+ },
+ "_meta": {
+  "nativeCount": 14,
+  "ttsCount": 29,
+  "iamCredit": "Native Dari audio: International Assistance Mission (IAM) Afghanistan language course, https://www.iam-afghanistan.org — licensed CC BY-NC-SA 3.0. Clips extracted, loudness-normalized, and verified by re-transcription.",
+  "license": "CC BY-NC-SA 3.0",
+  "updatedAt": "2026-12-05"
  }
 }

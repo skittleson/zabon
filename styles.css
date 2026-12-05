@@ -291,6 +291,14 @@ body {
 .big-btn-continue { background: var(--green); }
 .big-btn-continue:hover { background: var(--green-dark); }
 
+.big-btn-skip {
+  background: transparent;
+  border-bottom-color: transparent;
+  color: var(--muted);
+  font-weight: 600;
+}
+.big-btn-skip:hover { color: var(--ink); }
+
 .big-btn[disabled] {
   opacity: 0.6;
   cursor: default;

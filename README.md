@@ -7,9 +7,12 @@ the app grades your pronunciation.
 ## How it works
 
 1. Pick a lesson (greetings, politeness, introductions, numbers, family, food).
-2. The app speaks a phrase in Dari (browser text-to-speech, `fa-AF`/`fa-IR`).
+2. The app speaks a phrase in Dari — native speaker recordings where available,
+   browser text-to-speech (`fa-AF`/`fa-IR`) as fallback.
 3. Tap **Speak** and say the phrase back — speech recognition grades it.
+   Stuck? Tap **Skip** to move on (no XP, no heart lost).
 4. Earn XP (+10 exact, +5 close), keep your daily streak, and mind your 3 hearts.
+   Per-item progress (answered / skipped) is tracked in `localStorage`.
 
 Everything runs in the browser: the Web Speech API for voice, `localStorage` for
 progress. No backend, no accounts, no build step, no frameworks.
@@ -47,3 +50,14 @@ fall back to listen-and-repeat mode automatically.
 | `lessons.js` | Lesson content (`window.LESSONS`) |
 | `speech.js` | TTS + speech recognition + scoring (`window.Speech`) |
 | `SHARED-CONTRACT.md` | The interface contract the modules were built against |
+
+## Audio credits
+
+14 of the 44 phrases use **native Dari-speaker audio** extracted from the
+International Assistance Mission (IAM) Afghanistan language course
+(<https://www.iam-afghanistan.org>), licensed under
+[CC BY-NC-SA 3.0](https://creativecommons.org/licenses/by-nc-sa/3.0/).
+Clips were cut at word-timestamp alignments, loudness-normalized, and
+verified by re-transcription before shipping. The remaining phrases use
+Microsoft Edge TTS (`fa-IR-DilaraNeural`) as a synthetic fallback.
+See `audio/manifest.json` for per-clip provenance.
