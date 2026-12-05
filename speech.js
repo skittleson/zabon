@@ -72,7 +72,36 @@ window.Speech = (function () {
     if (typeof opts.onend === "function") u.onend = opts.onend;
     synth.speak(u);
   }
-  function stopSpeaking() { if (synth) { try { synth.cancel(); } catch (e) {} } }
+  var audioCache = {};   // itemId -> HTMLAudioElement (created lazily)
+  var lastAudio = null;  // currently playing element, for stopSpeaking()
+
+  function stopSpeaking() {
+    if (synth) { try { synth.cancel(); } catch (e) {} }
+    if (lastAudio) { try { lastAudio.pause(); lastAudio.currentTime = 0; } catch (e) {} lastAudio = null; }
+  }
+  function playItem(item, opts) {
+    opts = opts || {};
+    // Prefer the bundled pre-generated audio; fall back to speechSynthesis.
+    if (item && item.id) {
+      var src = "audio/" + item.id + ".mp3";
+      var el = audioCache[item.id];
+      if (!el) {
+        el = new window.Audio(src);
+        el.preload = "auto";
+        audioCache[item.id] = el;
+      }
+      stopSpeaking();            // stop any in-flight speechSynthesis + audio
+      lastAudio = el;
+      el.currentTime = 0;
+      var p = el.play();
+      if (p && typeof p.catch === "function") {
+        // Autoplay/network failure -> fall back to TTS (which may also be silent, but try).
+        p.catch(function () { speak(item.dari, opts); });
+      }
+      return;
+    }
+    speak((item && item.dari) || "", opts);
+  }
   function listen(opts) {
     opts = opts || {};
     var lang = opts.lang || "fa-AF";
@@ -96,6 +125,7 @@ window.Speech = (function () {
     ttsAvailable: !!synth,
     sttAvailable: !!SR,
     speak: speak,
+    playItem: playItem,
     stopSpeaking: stopSpeaking,
     listen: listen,
     score: score,

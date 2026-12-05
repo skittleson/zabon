@@ -234,7 +234,7 @@
     var item = attempt.lesson.items[attempt.index];
     if (supported) {
       // Auto-play TTS once on item start (no-op when TTS unavailable).
-      window.Speech.speak(item.dari);
+      window.Speech.playItem(item);
     }
   }
 
@@ -390,13 +390,13 @@
     $("btn-listen").addEventListener("click", function () {
       if (!attempt) return;
       var item = attempt.lesson.items[attempt.index];
-      window.Speech.speak(item.dari);
+      window.Speech.playItem(item);
     });
 
     $("btn-listen-again").addEventListener("click", function () {
       if (!attempt) return;
       var item = attempt.lesson.items[attempt.index];
-      window.Speech.speak(item.dari);
+      window.Speech.playItem(item);
     });
 
     $("btn-speak").addEventListener("click", onSpeak);
