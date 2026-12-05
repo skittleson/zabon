@@ -2,22 +2,30 @@
  "g1": {
   "text": "سلام",
   "file": "g1.mp3",
-  "bytes": 11232
+  "bytes": 11232,
+  "source": "dost-native:hello",
+  "license": "Dost (Loyola Chicago) Afghan-refugee phrasebook"
  },
  "g2": {
   "text": "صبح بخیر",
   "file": "g2.mp3",
-  "bytes": 11808
+  "bytes": 11808,
+  "source": "dost-native:goodmorning",
+  "license": "Dost (Loyola Chicago) Afghan-refugee phrasebook"
  },
  "g3": {
   "text": "شب بخیر",
   "file": "g3.mp3",
-  "bytes": 11520
+  "bytes": 11520,
+  "source": "dost-native:goodnight",
+  "license": "Dost (Loyola Chicago) Afghan-refugee phrasebook"
  },
  "g4": {
   "text": "خداحافظ",
   "file": "g4.mp3",
-  "bytes": 11808
+  "bytes": 11808,
+  "source": "dost-native:goodbye",
+  "license": "Dost (Loyola Chicago) Afghan-refugee phrasebook"
  },
  "g5": {
   "text": "خوش آمدید",
@@ -42,12 +50,16 @@
  "p3": {
   "text": "لطفاً",
   "file": "p3.mp3",
-  "bytes": 11232
+  "bytes": 11232,
+  "source": "dost-native:please",
+  "license": "Dost (Loyola Chicago) Afghan-refugee phrasebook"
  },
  "p4": {
   "text": "ببخشید",
   "file": "p4.mp3",
-  "bytes": 11232
+  "bytes": 11232,
+  "source": "dost-native:sorry",
+  "license": "Dost (Loyola Chicago) Afghan-refugee phrasebook"
  },
  "p5": {
   "text": "چشم",
@@ -117,12 +129,16 @@
  "n6": {
   "text": "بله",
   "file": "n6.mp3",
-  "bytes": 11232
+  "bytes": 11232,
+  "source": "dost-native:yes",
+  "license": "Dost (Loyola Chicago) Afghan-refugee phrasebook"
  },
  "n7": {
   "text": "نه",
   "file": "n7.mp3",
-  "bytes": 11232
+  "bytes": 11232,
+  "source": "dost-native:no",
+  "license": "Dost (Loyola Chicago) Afghan-refugee phrasebook"
  },
  "n8": {
   "text": "خوب",
@@ -177,7 +193,9 @@
  "e2": {
   "text": "آب",
   "file": "e2.mp3",
-  "bytes": 11232
+  "bytes": 11232,
+  "source": "dost-native:water",
+  "license": "Dost (Loyola Chicago) Afghan-refugee phrasebook"
  },
  "e3": {
   "text": "چای",
