@@ -35,15 +35,20 @@ fall back to listen-and-repeat mode automatically.
 |---|---|---|
 | Greetings | سلام و احوال | 1 |
 | Be polite | ادب | 1 |
+| Time & place | زمان و مکان | 1 |
 | Introduce yourself | معرفی خود | 2 |
 | Numbers & yes/no | اعداد | 2 |
-| Family | خانواده | 3 |
-| Food & drink | غذا و نوشیدنی | 3 |
-| Time & place | زمان و مکان | 1 |
 | Colors & nature | رنگ‌ها و طبیعت | 2 |
 | Home & tools | خانه و ابزار | 2 |
+| Places | مکان‌ها | 2 |
+| Describing words | صفت‌ها | 2 |
+| Family | خانواده | 3 |
+| Food & drink | غذا و نوشیدنی | 3 |
 | People & feelings | آدم‌ها و احساسات | 3 |
 | Food & market | غذا و بازار | 3 |
+| Fruit & pantry | میوه و مواد غذایی | 3 |
+| People at work | آدم‌های سر کار | 3 |
+| Useful phrases | جمله‌های مفید | 3 |
 
 ## Files
 

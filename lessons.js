@@ -140,5 +140,65 @@ window.LESSONS = [
       { id: "v5e", dari: "پیاز", roman: "piyāz", english: "Onion" },
       { id: "v5f", dari: "گیلاس", roman: "gīlās", english: "Cherry" }
     ]
+  },
+  {
+    id: "v6", title: "Fruit & pantry", dariTitle: "میوه و مواد غذایی",
+    level: 3, description: "Fruits and staples from the bazaar",
+    items: [
+      { id: "v6a", dari: "انار", roman: "anār", english: "pomegranate" },
+      { id: "v6b", dari: "لیمو", roman: "limū", english: "lime" },
+      { id: "v6c", dari: "کله", roman: "kela", english: "banana" },
+      { id: "v6d", dari: "سرکه", roman: "serka", english: "vinegar" },
+      { id: "v6e", dari: "مرچ", roman: "murch", english: "pepper" },
+      { id: "v6f", dari: "بوره", roman: "bura", english: "sugar" }
+    ]
+  },
+  {
+    id: "v7", title: "Places", dariTitle: "مکان‌ها",
+    level: 2, description: "School, well, country, and the city",
+    items: [
+      { id: "v7a", dari: "مکتب", roman: "maktab", english: "school" },
+      { id: "v7b", dari: "چاه", roman: "chāh", english: "well" },
+      { id: "v7c", dari: "کشور", roman: "keshwar", english: "country" },
+      { id: "v7d", dari: "سرک", roman: "sarak", english: "street" },
+      { id: "v7e", dari: "کابل", roman: "Kābul", english: "Kabul" },
+      { id: "v7f", dari: "ایران", roman: "Irān", english: "Iran" }
+    ]
+  },
+  {
+    id: "v8", title: "Describing words", dariTitle: "صفت‌ها",
+    level: 2, description: "Strong, quiet, dirty, and short",
+    items: [
+      { id: "v8a", dari: "قوی", roman: "qawī", english: "strong" },
+      { id: "v8b", dari: "آرام", roman: "ārām", english: "peaceful" },
+      { id: "v8c", dari: "کثیف", roman: "kasīf", english: "dirty" },
+      { id: "v8d", dari: "کوتاه", roman: "kūtah", english: "short" },
+      { id: "v8e", dari: "بسیار", roman: "besyār", english: "very" },
+      { id: "v8f", dari: "عجیب", roman: "ajīb", english: "interesting" }
+    ]
+  },
+  {
+    id: "v9", title: "People at work", dariTitle: "آدم‌های سر کار",
+    level: 3, description: "The cook, the king, and the police",
+    items: [
+      { id: "v9a", dari: "آشپز", roman: "āshpaz", english: "cook" },
+      { id: "v9b", dari: "پادشاه", roman: "pādishāh", english: "king" },
+      { id: "v9c", dari: "پولیس", roman: "pulīs", english: "police" },
+      { id: "v9d", dari: "یتیم", roman: "yatīm", english: "orphan" },
+      { id: "v9e", dari: "کس", roman: "kas", english: "someone" },
+      { id: "v9f", dari: "او", roman: "u", english: "he/she/it" }
+    ]
+  },
+  {
+    id: "v10", title: "Useful phrases", dariTitle: "جمله‌های مفید",
+    level: 3, description: "Real phrases and everyday words",
+    items: [
+      { id: "v10a", dari: "برنج داریم", roman: "birinj dārim", english: "We have rice" },
+      { id: "v10b", dari: "خانه ما", roman: "khāna-ye mā", english: "Our house" },
+      { id: "v10c", dari: "علم", roman: "elm", english: "learning" },
+      { id: "v10d", dari: "عکس", roman: "aks", english: "picture" },
+      { id: "v10e", dari: "قصه", roman: "qesa", english: "story" },
+      { id: "v10f", dari: "قانون", roman: "qānūn", english: "law" }
+    ]
   }
 ];

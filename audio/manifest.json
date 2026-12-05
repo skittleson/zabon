@@ -308,10 +308,52 @@
   "provenance": "Microsoft Edge TTS fa-IR-DilaraNeural (synthetic fallback)"
  },
  "_meta": {
-  "nativeCount": 14,
-  "ttsCount": 29,
+  "nativeCount": 20,
+  "ttsCount": 30,
   "iamCredit": "Native Dari audio: International Assistance Mission (IAM) Afghanistan language course, https://www.iam-afghanistan.org — licensed CC BY-NC-SA 3.0. Clips extracted, loudness-normalized, and verified by re-transcription.",
   "license": "CC BY-NC-SA 3.0",
   "updatedAt": "2026-12-05"
+ },
+ "v6a": {
+  "text": "anār",
+  "file": "v6a.mp3",
+  "bytes": 23866,
+  "source": "iam-native",
+  "provenance": "IAM Afghanistan — Listening Exercise 2.1 (isolated word)"
+ },
+ "v6b": {
+  "text": "limū",
+  "file": "v6b.mp3",
+  "bytes": 29300,
+  "source": "iam-native",
+  "provenance": "IAM Afghanistan — Listening Exercise 6.2 (isolated word)"
+ },
+ "v8b": {
+  "text": "chāh",
+  "file": "v8b.mp3",
+  "bytes": 20941,
+  "source": "iam-native",
+  "provenance": "IAM Afghanistan — Listening Exercise 7.4 (isolated word)"
+ },
+ "v9b": {
+  "text": "kasīf",
+  "file": "v9b.mp3",
+  "bytes": 26792,
+  "source": "iam-native",
+  "provenance": "IAM Afghanistan — Listening Exercise 6.4 (isolated word)"
+ },
+ "v10a": {
+  "text": "birinj dārim",
+  "file": "v10a.mp3",
+  "bytes": 39698,
+  "source": "iam-native",
+  "provenance": "IAM Afghanistan — Shopping dialogue (native phrase)"
+ },
+ "v10b": {
+  "text": "khāna-ye mā",
+  "file": "v10b.mp3",
+  "bytes": 32592,
+  "source": "iam-native",
+  "provenance": "IAM Afghanistan — Litting the heater dialogue (native phrase)"
  }
 }
