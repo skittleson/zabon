@@ -80,5 +80,65 @@ window.LESSONS = [
       { id: "e9", dari: "تشنه", roman: "tišna", english: "Thirsty" },
       { id: "e10", dari: "نوش جان", roman: "nuše jān", english: "Enjoy your meal" }
     ]
+  },
+  {
+    id: "v1", title: "Time & place", dariTitle: "زمان و مکان",
+    level: 1, description: "Morning, night, and where things are",
+    items: [
+      { id: "v1a", dari: "صبح", roman: "sobh", english: "Morning" },
+      { id: "v1b", dari: "شب", roman: "shab", english: "Night" },
+      { id: "v1c", dari: "فردا", roman: "fardā", english: "Tomorrow" },
+      { id: "v1d", dari: "زمین", roman: "zamīn", english: "Ground" },
+      { id: "v1e", dari: "باغ", roman: "bāgh", english: "Garden" },
+      { id: "v1f", dari: "مرکز", roman: "markaz", english: "Center" }
+    ]
+  },
+  {
+    id: "v2", title: "Colors & nature", dariTitle: "رنگ‌ها و طبیعت",
+    level: 2, description: "Yellow, red, black, and the world outside",
+    items: [
+      { id: "v2a", dari: "زرد", roman: "zard", english: "Yellow" },
+      { id: "v2b", dari: "سرخ", roman: "sorkh", english: "Red" },
+      { id: "v2c", dari: "سیاه", roman: "siyāh", english: "Black" },
+      { id: "v2d", dari: "آب", roman: "āb", english: "Water" },
+      { id: "v2e", dari: "باد", roman: "bād", english: "Wind" },
+      { id: "v2f", dari: "کوه", roman: "kōh", english: "Mountain" }
+    ]
+  },
+  {
+    id: "v3", title: "Home & tools", dariTitle: "خانه و ابزار",
+    level: 2, description: "Everyday objects around the house",
+    items: [
+      { id: "v3a", dari: "کتابچه", roman: "kitābche", english: "Notebook" },
+      { id: "v3b", dari: "پرده", roman: "parde", english: "Curtain" },
+      { id: "v3c", dari: "شیشه", roman: "shishe", english: "Glass" },
+      { id: "v3d", dari: "کامپیوتر", roman: "kāmpyūtar", english: "Computer" },
+      { id: "v3e", dari: "دست", roman: "dast", english: "Hand" },
+      { id: "v3f", dari: "سنگ", roman: "sang", english: "Rock" }
+    ]
+  },
+  {
+    id: "v4", title: "People & feelings", dariTitle: "آدم‌ها و احساسات",
+    level: 3, description: "How people are and how they feel",
+    items: [
+      { id: "v4a", dari: "تنبل", roman: "tanbal", english: "Lazy" },
+      { id: "v4b", dari: "هوشیار", roman: "hūshyār", english: "Savvy" },
+      { id: "v4c", dari: "خاموش", roman: "khāmūsh", english: "Quiet" },
+      { id: "v4d", dari: "خوشبخت", roman: "khushbakht", english: "Fortunate" },
+      { id: "v4e", dari: "غمگین", roman: "ghamgīn", english: "Sorry" },
+      { id: "v4f", dari: "احترام", roman: "eḥtrām", english: "Respect" }
+    ]
+  },
+  {
+    id: "v5", title: "Food & market", dariTitle: "غذا و بازار",
+    level: 3, description: "Groceries and treats from the bazaar",
+    items: [
+      { id: "v5a", dari: "آرد", roman: "ārd", english: "Flour" },
+      { id: "v5b", dari: "آش", roman: "āsh", english: "Noodle" },
+      { id: "v5c", dari: "آلو", roman: "ālū", english: "Plum" },
+      { id: "v5d", dari: "خرما", roman: "xurmā", english: "Date" },
+      { id: "v5e", dari: "پیاز", roman: "piyāz", english: "Onion" },
+      { id: "v5f", dari: "گیلاس", roman: "gīlās", english: "Cherry" }
+    ]
   }
 ];

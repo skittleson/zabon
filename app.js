@@ -255,6 +255,7 @@
     setProgress();
     var item = attempt.lesson.items[attempt.index];
     $("prompt-word").textContent = item.dari;
+    $("prompt-english").textContent = item.english || "";
     if (supported) {
       // Auto-play TTS once on item start (no-op when TTS unavailable).
       window.Speech.playItem(item);

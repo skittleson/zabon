@@ -261,6 +261,11 @@ body {
   color: var(--muted);
   margin: 0 0 16px;
 }
+.prompt-english {
+  color: var(--muted);
+  font-size: 1.05rem;
+  margin: 0 0 12px;
+}
 
 /* ---------- big buttons ---------- */
 

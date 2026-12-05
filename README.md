@@ -39,6 +39,11 @@ fall back to listen-and-repeat mode automatically.
 | Numbers & yes/no | اعداد | 2 |
 | Family | خانواده | 3 |
 | Food & drink | غذا و نوشیدنی | 3 |
+| Time & place | زمان و مکان | 1 |
+| Colors & nature | رنگ‌ها و طبیعت | 2 |
+| Home & tools | خانه و ابزار | 2 |
+| People & feelings | آدم‌ها و احساسات | 3 |
+| Food & market | غذا و بازار | 3 |
 
 ## Files
 
