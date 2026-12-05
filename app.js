@@ -11,7 +11,10 @@
     document.documentElement.dataset.theme = t;
     localStorage.setItem("zabon.theme", t);
     var b = document.getElementById("btn-theme");
-    if (b) b.textContent = t === "dark" ? "🌙" : "☀️";
+    if (b) {
+      b.classList.toggle("theme-light", t === "light");
+      b.setAttribute("aria-label", t === "dark" ? "Switch to light mode" : "Switch to dark mode");
+    }
   }
 
   // ---------------- persistence ----------------
@@ -142,13 +145,13 @@
       var b = document.createElement("div");
       b.className = "banner banner-error";
       b.textContent =
-        "This browser doesn't support speech — lessons run in listen-only mode. Listen and repeat along!";
+        "This browser doesn't support speech. Lessons run in listen-only mode: listen and repeat along.";
       host.appendChild(b);
     } else if (!sttOk) {
       var w = document.createElement("div");
       w.className = "banner banner-warn";
       w.textContent =
-        "Mic recognition isn't supported in this browser — lessons switch to listen-and-repeat mode.";
+        "Mic recognition isn't supported in this browser. Lessons switch to listen-and-repeat mode.";
       host.appendChild(w);
     }
   }
@@ -167,9 +170,10 @@
     list.innerHTML = "";
     var state = loadState();
     (window.LESSONS || []).forEach(function (lesson) {
-      var card = document.createElement("button");
-      card.type = "button";
+      var card = document.createElement("div");
       card.className = "lesson-card";
+      card.setAttribute("role", "button");
+      card.tabIndex = 0;
 
       var badge = document.createElement("div");
       badge.className = "lesson-badge";
@@ -202,13 +206,20 @@
       if (state.completedLessons[lesson.id]) {
         var check = document.createElement("div");
         check.className = "lesson-check";
-        check.textContent = "✓";
+        check.innerHTML =
+          '<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>';
         check.setAttribute("aria-label", "Completed");
         card.appendChild(check);
       }
 
       card.addEventListener("click", function () {
         startLesson(lesson);
+      });
+      card.addEventListener("keydown", function (e) {
+        if (e.key === "Enter" || e.key === " " || e.key === "Spacebar") {
+          e.preventDefault();
+          startLesson(lesson);
+        }
       });
       list.appendChild(card);
     });
@@ -225,14 +236,14 @@
   var attempt = null; // { lesson, index, hearts, xpEarned }
 
   function setHeartsDisplay() {
-    $("hearts").textContent = "❤️ ×" + attempt.hearts;
+    $("hearts-count").textContent = "×" + attempt.hearts;
   }
 
   function setProgress() {
     var total = attempt.lesson.items.length;
     var done = attempt.index;
     var pct = Math.round((done / total) * 100);
-    $("progress-fill").style.width = pct + "%";
+    $("progress-fill").style.transform = "scaleX(" + pct / 100 + ")";
     var bar = document.querySelector(".progress");
     bar.setAttribute("aria-valuenow", String(pct));
     $("progress-label").textContent = "Item " + Math.min(done + 1, total) + " of " + total;
@@ -250,8 +261,8 @@
     speakBtn.hidden = !supported;
     speakBtn.disabled = false;
     speakBtn.classList.remove("listening");
-    if (!sttOk) speakBtn.textContent = "I said it ✓";
-    else speakBtn.textContent = "🎤 Speak";
+    if (!sttOk) speakBtn.innerHTML = 'I said it <svg class="icon-inline" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>';
+    else speakBtn.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><path d="M12 19v3"/></svg>Speak';
     setProgress();
     var item = attempt.lesson.items[attempt.index];
     $("prompt-word").textContent = item.dari;
@@ -279,7 +290,7 @@
     var state = loadState();
     $("complete-xp").textContent =
       "+" + attempt.xpEarned + " XP this lesson · " + state.xp + " XP total";
-    $("complete-streak").textContent = "🔥 " + state.streak + "-day streak";
+    $("complete-streak").textContent = state.streak + "-day streak";
     attempt = null;
     showScreen("complete");
   }
@@ -287,9 +298,9 @@
   // ---------------- grading & feedback ----------------
 
   var GRADE_BANNERS = {
-    good: { text: "✅ آفرین!", cls: "grade-good" },
-    ok: { text: "👍 نزدیک بود — almost!", cls: "grade-ok" },
-    bad: { text: "❌ دوباره — try to hear it again", cls: "grade-bad" }
+    good: { text: "آفرین!", cls: "grade-good" },
+    ok: { text: "نزدیک بود. Almost!", cls: "grade-ok" },
+    bad: { text: "دوباره. Try to hear it again.", cls: "grade-bad" }
   };
 
   function handleResult(grade) {
@@ -347,7 +358,7 @@
       case "not-allowed":
         return "Microphone access was blocked. Allow the mic in your browser settings, then try again.";
       case "no-speech":
-        return "Didn't hear anything — try again.";
+        return "Didn't hear anything. Try again.";
       case "audio-capture":
         return "No microphone found. Plug one in or check your audio settings, then try again.";
       case "network":
@@ -398,7 +409,7 @@
       })
       .catch(function (err) {
         speakBtn.disabled = false;
-        speakBtn.textContent = "🎤 Speak";
+        speakBtn.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><path d="M12 19v3"/></svg>Speak';
         speakBtn.classList.remove("listening");
         var code = err && err.code ? err.code : "unknown";
         // "no-speech" must not lose a heart — just prompt to try again.

@@ -17,6 +17,15 @@ the app grades your pronunciation.
 Everything runs in the browser: the Web Speech API for voice, `localStorage` for
 progress. No backend, no accounts, no build step, no frameworks.
 
+## Design
+
+The UI follows the Hallmark "Midnight" design system: a cold night
+instrument with a midnight-blue ground, cool white ink, Mona Sans
+display type, square-cut surfaces, and a single azure signal. Dark is
+the default; the toggle in the top-right switches to a light mode
+re-derived from the same tokens. The choice persists in
+`localStorage` (`zabon.theme`).
+
 ## Run it
 
 The microphone requires a secure context, so serve it from localhost:
@@ -55,7 +64,9 @@ fall back to listen-and-repeat mode automatically.
 | File | Role |
 |---|---|
 | `index.html` | Three screens: home, lesson, complete |
-| `styles.css` | Duolingo-like mobile-first styling |
+| `styles.css` | Midnight design system (dark-first, square-cut surfaces, azure accent) |
+| `tokens.css` | Design tokens: colors (oklch), type scale, spacing, motion |
+| `base.css` | Base element rules from the design system (focus rings, reduced motion) |
 | `app.js` | Lesson flow, XP / streak / hearts, persistence |
 | `lessons.js` | Lesson content (`window.LESSONS`) |
 | `speech.js` | TTS + speech recognition + scoring (`window.Speech`) |
@@ -63,7 +74,7 @@ fall back to listen-and-repeat mode automatically.
 
 ## Audio credits
 
-14 of the 44 phrases use **native Dari-speaker audio** extracted from the
+20 of the 104 phrases use **native Dari-speaker audio** extracted from the
 International Assistance Mission (IAM) Afghanistan language course
 (<https://www.iam-afghanistan.org>), licensed under
 [CC BY-NC-SA 3.0](https://creativecommons.org/licenses/by-nc-sa/3.0/).
