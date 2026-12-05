@@ -355,5 +355,383 @@
   "bytes": 32592,
   "source": "iam-native",
   "provenance": "IAM Afghanistan — Litting the heater dialogue (native phrase)"
+ },
+ "v1a": {
+  "text": "صبح",
+  "file": "v1a.mp3",
+  "bytes": 11232,
+  "source": "tts",
+  "provenance": "Microsoft Edge TTS fa-IR-DilaraNeural (synthetic fallback)"
+ },
+ "v1b": {
+  "text": "شب",
+  "file": "v1b.mp3",
+  "bytes": 11232,
+  "source": "tts",
+  "provenance": "Microsoft Edge TTS fa-IR-DilaraNeural (synthetic fallback)"
+ },
+ "v1c": {
+  "text": "فردا",
+  "file": "v1c.mp3",
+  "bytes": 11232,
+  "source": "tts",
+  "provenance": "Microsoft Edge TTS fa-IR-DilaraNeural (synthetic fallback)"
+ },
+ "v1d": {
+  "text": "زمین",
+  "file": "v1d.mp3",
+  "bytes": 11232,
+  "source": "tts",
+  "provenance": "Microsoft Edge TTS fa-IR-DilaraNeural (synthetic fallback)"
+ },
+ "v1e": {
+  "text": "باغ",
+  "file": "v1e.mp3",
+  "bytes": 11232,
+  "source": "tts",
+  "provenance": "Microsoft Edge TTS fa-IR-DilaraNeural (synthetic fallback)"
+ },
+ "v1f": {
+  "text": "مرکز",
+  "file": "v1f.mp3",
+  "bytes": 11232,
+  "source": "tts",
+  "provenance": "Microsoft Edge TTS fa-IR-DilaraNeural (synthetic fallback)"
+ },
+ "v2a": {
+  "text": "زرد",
+  "file": "v2a.mp3",
+  "bytes": 11232,
+  "source": "tts",
+  "provenance": "Microsoft Edge TTS fa-IR-DilaraNeural (synthetic fallback)"
+ },
+ "v2b": {
+  "text": "سرخ",
+  "file": "v2b.mp3",
+  "bytes": 11232,
+  "source": "tts",
+  "provenance": "Microsoft Edge TTS fa-IR-DilaraNeural (synthetic fallback)"
+ },
+ "v2c": {
+  "text": "سیاه",
+  "file": "v2c.mp3",
+  "bytes": 11232,
+  "source": "tts",
+  "provenance": "Microsoft Edge TTS fa-IR-DilaraNeural (synthetic fallback)"
+ },
+ "v2d": {
+  "text": "آب",
+  "file": "v2d.mp3",
+  "bytes": 11232,
+  "source": "tts",
+  "provenance": "Microsoft Edge TTS fa-IR-DilaraNeural (synthetic fallback)"
+ },
+ "v2e": {
+  "text": "باد",
+  "file": "v2e.mp3",
+  "bytes": 11232,
+  "source": "tts",
+  "provenance": "Microsoft Edge TTS fa-IR-DilaraNeural (synthetic fallback)"
+ },
+ "v2f": {
+  "text": "کوه",
+  "file": "v2f.mp3",
+  "bytes": 11232,
+  "source": "tts",
+  "provenance": "Microsoft Edge TTS fa-IR-DilaraNeural (synthetic fallback)"
+ },
+ "v3a": {
+  "text": "کتابچه",
+  "file": "v3a.mp3",
+  "bytes": 11232,
+  "source": "tts",
+  "provenance": "Microsoft Edge TTS fa-IR-DilaraNeural (synthetic fallback)"
+ },
+ "v3b": {
+  "text": "پرده",
+  "file": "v3b.mp3",
+  "bytes": 11232,
+  "source": "tts",
+  "provenance": "Microsoft Edge TTS fa-IR-DilaraNeural (synthetic fallback)"
+ },
+ "v3c": {
+  "text": "شیشه",
+  "file": "v3c.mp3",
+  "bytes": 11232,
+  "source": "tts",
+  "provenance": "Microsoft Edge TTS fa-IR-DilaraNeural (synthetic fallback)"
+ },
+ "v3d": {
+  "text": "کامپیوتر",
+  "file": "v3d.mp3",
+  "bytes": 12096,
+  "source": "tts",
+  "provenance": "Microsoft Edge TTS fa-IR-DilaraNeural (synthetic fallback)"
+ },
+ "v3e": {
+  "text": "دست",
+  "file": "v3e.mp3",
+  "bytes": 11232,
+  "source": "tts",
+  "provenance": "Microsoft Edge TTS fa-IR-DilaraNeural (synthetic fallback)"
+ },
+ "v3f": {
+  "text": "سنگ",
+  "file": "v3f.mp3",
+  "bytes": 11232,
+  "source": "tts",
+  "provenance": "Microsoft Edge TTS fa-IR-DilaraNeural (synthetic fallback)"
+ },
+ "v4a": {
+  "text": "تنبل",
+  "file": "v4a.mp3",
+  "bytes": 11232,
+  "source": "tts",
+  "provenance": "Microsoft Edge TTS fa-IR-DilaraNeural (synthetic fallback)"
+ },
+ "v4b": {
+  "text": "هوشیار",
+  "file": "v4b.mp3",
+  "bytes": 11232,
+  "source": "tts",
+  "provenance": "Microsoft Edge TTS fa-IR-DilaraNeural (synthetic fallback)"
+ },
+ "v4c": {
+  "text": "خاموش",
+  "file": "v4c.mp3",
+  "bytes": 11232,
+  "source": "tts",
+  "provenance": "Microsoft Edge TTS fa-IR-DilaraNeural (synthetic fallback)"
+ },
+ "v4d": {
+  "text": "خوشبخت",
+  "file": "v4d.mp3",
+  "bytes": 11232,
+  "source": "tts",
+  "provenance": "Microsoft Edge TTS fa-IR-DilaraNeural (synthetic fallback)"
+ },
+ "v4e": {
+  "text": "غمگین",
+  "file": "v4e.mp3",
+  "bytes": 11232,
+  "source": "tts",
+  "provenance": "Microsoft Edge TTS fa-IR-DilaraNeural (synthetic fallback)"
+ },
+ "v4f": {
+  "text": "احترام",
+  "file": "v4f.mp3",
+  "bytes": 11232,
+  "source": "tts",
+  "provenance": "Microsoft Edge TTS fa-IR-DilaraNeural (synthetic fallback)"
+ },
+ "v5a": {
+  "text": "آرد",
+  "file": "v5a.mp3",
+  "bytes": 11232,
+  "source": "tts",
+  "provenance": "Microsoft Edge TTS fa-IR-DilaraNeural (synthetic fallback)"
+ },
+ "v5b": {
+  "text": "آش",
+  "file": "v5b.mp3",
+  "bytes": 11232,
+  "source": "tts",
+  "provenance": "Microsoft Edge TTS fa-IR-DilaraNeural (synthetic fallback)"
+ },
+ "v5c": {
+  "text": "آلو",
+  "file": "v5c.mp3",
+  "bytes": 11232,
+  "source": "tts",
+  "provenance": "Microsoft Edge TTS fa-IR-DilaraNeural (synthetic fallback)"
+ },
+ "v5d": {
+  "text": "خرما",
+  "file": "v5d.mp3",
+  "bytes": 11232,
+  "source": "tts",
+  "provenance": "Microsoft Edge TTS fa-IR-DilaraNeural (synthetic fallback)"
+ },
+ "v5e": {
+  "text": "پیاز",
+  "file": "v5e.mp3",
+  "bytes": 11232,
+  "source": "tts",
+  "provenance": "Microsoft Edge TTS fa-IR-DilaraNeural (synthetic fallback)"
+ },
+ "v5f": {
+  "text": "گیلاس",
+  "file": "v5f.mp3",
+  "bytes": 11232,
+  "source": "tts",
+  "provenance": "Microsoft Edge TTS fa-IR-DilaraNeural (synthetic fallback)"
+ },
+ "v6c": {
+  "text": "کله",
+  "file": "v6c.mp3",
+  "bytes": 11232,
+  "source": "tts",
+  "provenance": "Microsoft Edge TTS fa-IR-DilaraNeural (synthetic fallback)"
+ },
+ "v6d": {
+  "text": "سرکه",
+  "file": "v6d.mp3",
+  "bytes": 11232,
+  "source": "tts",
+  "provenance": "Microsoft Edge TTS fa-IR-DilaraNeural (synthetic fallback)"
+ },
+ "v6e": {
+  "text": "مرچ",
+  "file": "v6e.mp3",
+  "bytes": 11232,
+  "source": "tts",
+  "provenance": "Microsoft Edge TTS fa-IR-DilaraNeural (synthetic fallback)"
+ },
+ "v6f": {
+  "text": "بوره",
+  "file": "v6f.mp3",
+  "bytes": 11232,
+  "source": "tts",
+  "provenance": "Microsoft Edge TTS fa-IR-DilaraNeural (synthetic fallback)"
+ },
+ "v7a": {
+  "text": "مکتب",
+  "file": "v7a.mp3",
+  "bytes": 11232,
+  "source": "tts",
+  "provenance": "Microsoft Edge TTS fa-IR-DilaraNeural (synthetic fallback)"
+ },
+ "v7b": {
+  "text": "چاه",
+  "file": "v7b.mp3",
+  "bytes": 11232,
+  "source": "tts",
+  "provenance": "Microsoft Edge TTS fa-IR-DilaraNeural (synthetic fallback)"
+ },
+ "v7c": {
+  "text": "کشور",
+  "file": "v7c.mp3",
+  "bytes": 11232,
+  "source": "tts",
+  "provenance": "Microsoft Edge TTS fa-IR-DilaraNeural (synthetic fallback)"
+ },
+ "v7d": {
+  "text": "سرک",
+  "file": "v7d.mp3",
+  "bytes": 11232,
+  "source": "tts",
+  "provenance": "Microsoft Edge TTS fa-IR-DilaraNeural (synthetic fallback)"
+ },
+ "v7e": {
+  "text": "کابل",
+  "file": "v7e.mp3",
+  "bytes": 11232,
+  "source": "tts",
+  "provenance": "Microsoft Edge TTS fa-IR-DilaraNeural (synthetic fallback)"
+ },
+ "v7f": {
+  "text": "ایران",
+  "file": "v7f.mp3",
+  "bytes": 11232,
+  "source": "tts",
+  "provenance": "Microsoft Edge TTS fa-IR-DilaraNeural (synthetic fallback)"
+ },
+ "v8a": {
+  "text": "قوی",
+  "file": "v8a.mp3",
+  "bytes": 11232,
+  "source": "tts",
+  "provenance": "Microsoft Edge TTS fa-IR-DilaraNeural (synthetic fallback)"
+ },
+ "v8c": {
+  "text": "کثیف",
+  "file": "v8c.mp3",
+  "bytes": 11232,
+  "source": "tts",
+  "provenance": "Microsoft Edge TTS fa-IR-DilaraNeural (synthetic fallback)"
+ },
+ "v8d": {
+  "text": "کوتاه",
+  "file": "v8d.mp3",
+  "bytes": 11232,
+  "source": "tts",
+  "provenance": "Microsoft Edge TTS fa-IR-DilaraNeural (synthetic fallback)"
+ },
+ "v8e": {
+  "text": "بسیار",
+  "file": "v8e.mp3",
+  "bytes": 11232,
+  "source": "tts",
+  "provenance": "Microsoft Edge TTS fa-IR-DilaraNeural (synthetic fallback)"
+ },
+ "v8f": {
+  "text": "عجیب",
+  "file": "v8f.mp3",
+  "bytes": 11232,
+  "source": "tts",
+  "provenance": "Microsoft Edge TTS fa-IR-DilaraNeural (synthetic fallback)"
+ },
+ "v9a": {
+  "text": "آشپز",
+  "file": "v9a.mp3",
+  "bytes": 11232,
+  "source": "tts",
+  "provenance": "Microsoft Edge TTS fa-IR-DilaraNeural (synthetic fallback)"
+ },
+ "v9c": {
+  "text": "پولیس",
+  "file": "v9c.mp3",
+  "bytes": 11232,
+  "source": "tts",
+  "provenance": "Microsoft Edge TTS fa-IR-DilaraNeural (synthetic fallback)"
+ },
+ "v9d": {
+  "text": "یتیم",
+  "file": "v9d.mp3",
+  "bytes": 11232,
+  "source": "tts",
+  "provenance": "Microsoft Edge TTS fa-IR-DilaraNeural (synthetic fallback)"
+ },
+ "v9e": {
+  "text": "کس",
+  "file": "v9e.mp3",
+  "bytes": 11232,
+  "source": "tts",
+  "provenance": "Microsoft Edge TTS fa-IR-DilaraNeural (synthetic fallback)"
+ },
+ "v9f": {
+  "text": "او",
+  "file": "v9f.mp3",
+  "bytes": 11232,
+  "source": "tts",
+  "provenance": "Microsoft Edge TTS fa-IR-DilaraNeural (synthetic fallback)"
+ },
+ "v10c": {
+  "text": "علم",
+  "file": "v10c.mp3",
+  "bytes": 11232,
+  "source": "tts",
+  "provenance": "Microsoft Edge TTS fa-IR-DilaraNeural (synthetic fallback)"
+ },
+ "v10d": {
+  "text": "عکس",
+  "file": "v10d.mp3",
+  "bytes": 11232,
+  "source": "tts",
+  "provenance": "Microsoft Edge TTS fa-IR-DilaraNeural (synthetic fallback)"
+ },
+ "v10e": {
+  "text": "قصه",
+  "file": "v10e.mp3",
+  "bytes": 11232,
+  "source": "tts",
+  "provenance": "Microsoft Edge TTS fa-IR-DilaraNeural (synthetic fallback)"
+ },
+ "v10f": {
+  "text": "قانون",
+  "file": "v10f.mp3",
+  "bytes": 11232,
+  "source": "tts",
+  "provenance": "Microsoft Edge TTS fa-IR-DilaraNeural (synthetic fallback)"
  }
 }
