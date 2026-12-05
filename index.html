@@ -1,13 +1,15 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>زبان — Zabon</title>
   <link rel="stylesheet" href="styles.css">
+  <script>document.documentElement.dataset.theme = localStorage.getItem("zabon.theme") || "dark";</script>
 </head>
 <body>
   <main class="app">
+    <button type="button" id="btn-theme" class="btn-theme" aria-label="Toggle dark mode">🌙</button>
 
     <!-- ============ HOME ============ -->
     <section id="screen-home" class="screen active" aria-label="Lessons">

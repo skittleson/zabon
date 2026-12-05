@@ -7,6 +7,13 @@
   var STORAGE_KEY = "zabon.v1";
   var MAX_HEARTS = 3;
 
+  function applyTheme(t) {
+    document.documentElement.dataset.theme = t;
+    localStorage.setItem("zabon.theme", t);
+    var b = document.getElementById("btn-theme");
+    if (b) b.textContent = t === "dark" ? "🌙" : "☀️";
+  }
+
   // ---------------- persistence ----------------
 
   function defaultState() {
@@ -386,6 +393,11 @@
 
   function init() {
     renderBanners();
+    applyTheme(localStorage.getItem("zabon.theme") || "dark");
+
+    $("btn-theme").addEventListener("click", function () {
+      applyTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark");
+    });
 
     $("btn-listen").addEventListener("click", function () {
       if (!attempt) return;

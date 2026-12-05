@@ -11,6 +11,29 @@
   --muted: #8b8b8b;
   --border: #e5e5e5;
   --bg: #f7f7f7;
+  --card: #fff;
+  --card-border: #e5e5e5;
+  --warn-bg: #fff6d6;
+  --error-bg: #ffe3e3;
+  --good-bg: #d7ffb8;
+  --good-ink: #3c7a00;
+  --ok-bg: #fff3c4;
+  --bad-bg: #ffd6d6;
+}
+
+html[data-theme="dark"] {
+  --bg: #141a26;
+  --card: #1e2635;
+  --border: #2c3648;
+  --card-border: #2c3648;
+  --ink: #e9edf5;
+  --muted: #98a2b8;
+  --green: #58cc02;
+  --green-dark: #46a302;
+  --red: #ff4b4b;
+  --red-dark: #c22f2f;
+  --amber: #ffc800;
+  --amber-dark: #8a6d00;
 }
 
 * { box-sizing: border-box; }
@@ -65,13 +88,13 @@ body {
 }
 
 .banner-warn {
-  background: #fff6d6;
+  background: var(--warn-bg);
   border: 2px solid var(--amber);
   color: var(--amber-dark);
 }
 
 .banner-error {
-  background: #ffe3e3;
+  background: var(--error-bg);
   border: 2px solid var(--red);
   color: var(--red-dark);
 }
@@ -84,7 +107,7 @@ body {
 
 .stat {
   flex: 1;
-  background: #fff;
+  background: var(--card);
   border: 2px solid var(--border);
   border-bottom-width: 4px;
   border-radius: 16px;
@@ -112,7 +135,7 @@ body {
 .lesson-card {
   width: 100%;
   text-align: left;
-  background: #fff;
+  background: var(--card);
   border: 2px solid var(--border);
   border-bottom-width: 4px;
   border-radius: 16px;
@@ -187,7 +210,7 @@ body {
   height: 44px;
   border: 2px solid var(--border);
   border-radius: 12px;
-  background: #fff;
+  background: var(--card);
   color: var(--muted);
   font-size: 1.1rem;
   cursor: pointer;
@@ -196,7 +219,7 @@ body {
 .progress {
   flex: 1;
   height: 16px;
-  background: #e5e5e5;
+  background: var(--border);
   border-radius: 8px;
   overflow: hidden;
 }
@@ -226,7 +249,7 @@ body {
 .feedback-card,
 .fail-card,
 .complete-card {
-  background: #fff;
+  background: var(--card);
   border: 2px solid var(--border);
   border-bottom-width: 4px;
   border-radius: 16px;
@@ -287,7 +310,7 @@ body {
 
 .error-msg {
   color: var(--red-dark);
-  background: #ffe3e3;
+  background: var(--error-bg);
   border-radius: 12px;
   padding: 10px 12px;
   font-size: 0.9rem;
@@ -304,9 +327,9 @@ body {
   margin-bottom: 16px;
 }
 
-.grade-good { background: #d7ffb8; color: #3c7a00; }
-.grade-ok { background: #fff3c4; color: var(--amber-dark); }
-.grade-bad { background: #ffd6d6; color: var(--red-dark); }
+.grade-good { background: var(--good-bg); color: var(--good-ink); }
+.grade-ok { background: var(--ok-bg); color: var(--amber-dark); }
+.grade-bad { background: var(--bad-bg); color: var(--red-dark); }
 
 .feedback-dari {
   font-size: 2.4rem;
@@ -324,7 +347,7 @@ body {
 
 .feedback-english {
   font-size: 0.95rem;
-  color: #777;
+  color: var(--muted);
   margin: 4px 0 16px;
 }
 
@@ -361,4 +384,55 @@ body {
 .complete-streak {
   color: var(--muted);
   margin: 4px 0 20px;
+}
+
+/* ---------- dark theme overrides ---------- */
+
+html[data-theme="dark"] .banner-warn {
+  background: #33290a;
+  border-color: #8a6d00;
+  color: #ffd75e;
+}
+
+html[data-theme="dark"] .banner-error {
+  background: #331010;
+  border-color: #c22f2f;
+  color: #ffb0b0;
+}
+
+html[data-theme="dark"] .grade-good {
+  background: #1e3a14;
+  color: #a5e87d;
+}
+
+html[data-theme="dark"] .grade-ok {
+  background: #3a2f0a;
+  color: #ffd75e;
+}
+
+html[data-theme="dark"] .grade-bad {
+  background: #3a1414;
+  color: #ff9b9b;
+}
+
+html[data-theme="dark"] .error-msg {
+  background: #331010;
+  color: #ffb0b0;
+}
+
+/* ---------- theme toggle ---------- */
+
+.btn-theme {
+  position: fixed;
+  top: 12px;
+  right: 12px;
+  z-index: 10;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 2px solid var(--border);
+  background: var(--card);
+  color: var(--ink);
+  font-size: 1.2rem;
+  cursor: pointer;
 }
