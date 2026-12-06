@@ -270,9 +270,6 @@
     $("prompt-english").textContent = item.english || "";
     $("prompt-roman").textContent = item.roman || "";
     $("prompt-roman").hidden = false;
-    var romanBtn = $("btn-roman");
-    romanBtn.textContent = "Hide phonetics";
-    romanBtn.setAttribute("aria-pressed", "true");
     // Auto-play TTS once on item start (no-op when TTS unavailable).
     if (window.Speech && window.Speech.playItem) window.Speech.playItem(item);
   }
@@ -380,15 +377,6 @@
 
     $("btn-thumb-up").addEventListener("click", function () { if (attempt) markItem("good"); });
     $("btn-thumb-down").addEventListener("click", function () { if (attempt) markItem("bad"); });
-
-    $("btn-roman").addEventListener("click", function () {
-      var r = $("prompt-roman");
-      var show = r.hidden;
-      r.hidden = !show;
-      var b = $("btn-roman");
-      b.textContent = show ? "Hide phonetics" : "Show phonetics";
-      b.setAttribute("aria-pressed", String(show));
-    });
 
     $("btn-skip").addEventListener("click", function () {
       if (!attempt) return;

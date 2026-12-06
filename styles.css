@@ -335,14 +335,6 @@ html[data-theme="light"] {
 }
 .big-btn-continue:hover { background: var(--color-accent-2); }
 
-.big-btn-roman {
-  background: transparent;
-  border-color: transparent;
-  color: var(--color-muted);
-  font-weight: 400;
-}
-.big-btn-roman:hover { color: var(--color-ink); background: var(--color-paper-3); }
-
 .big-btn-skip {
   background: transparent;
   border-color: transparent;
