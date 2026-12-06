@@ -12,6 +12,9 @@ window.Speech = (function () {
   function mapChar(ch) {
     var map = { "š": "s", "ḥ": "h", "ṣ": "s", "ṭ": "t", "ẓ": "z", "ġ": "g", "č": "ch", "ŋ": "n", "ʿ": "", "'": "" };
     if (map[ch] !== undefined) return map[ch];
+    if (ch === "\u064A") return "\u06CC";
+    if (ch === "\u0643") return "\u06A9";
+    if (ch === "\u0629") return "\u0647";
     if (ch >= "۰" && ch <= "۹") return String(ch.charCodeAt(0) - 0x06F0);
     if (ch >= "٠" && ch <= "٩") return String(ch.charCodeAt(0) - 0x0660);
     if (ch === "\u200C" || ch === "\u0640") return "";
