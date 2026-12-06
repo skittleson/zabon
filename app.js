@@ -244,6 +244,8 @@
     if (recordState.audio) { try { recordState.audio.pause(); } catch (e) {} recordState.audio = null; }
     $("btn-selfgrade").hidden = true;
     $("btn-play-rec").hidden = true;
+    setSpeakLabel("Speak");
+    $("btn-speak").classList.remove("listening");
   }
 
   function setHeartsDisplay() {
@@ -285,7 +287,7 @@
     romanBtn.setAttribute("aria-pressed", "false");
     resetRecording();
     $("record-error").hidden = true;
-    $("btn-record").hidden = !canRecord();
+    // (recording is now offered through the Speak button itself)
     if (supported) {
       // Auto-play TTS once on item start (no-op when TTS unavailable).
       window.Speech.playItem(item);
@@ -395,29 +397,22 @@
     el.hidden = false;
   }
 
-  // ---------------- record button flow ----------------
+  // ---------------- merged speak/record flow ----------------
 
-  function onRecord() {
-    if (!attempt) return;
-    var btn = $("btn-record");
-    if (recordState.recording) {
-      // stop -> show self-grade + playback
-      window.Speech.stopRecording().then(function (res) {
-        recordState.recording = false;
-        btn.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><path d="M12 19v3"/></svg>Record';
-        btn.classList.remove("listening");
-        if (res && res.blobURL) {
-          recordState.url = res.blobURL;
-          $("btn-selfgrade").hidden = false;
-          $("btn-play-rec").hidden = false;
-        }
-      });
-      return;
-    }
+  function setSpeakLabel(text) {
+    var btn = $("btn-speak");
+    btn.textContent = text;
+  }
+
+  function startRecordingFlow() {
+    // Recognition failed and recording is available: capture the user's own
+    // voice instead, then let them self-grade after playback.
+    var btn = $("btn-speak");
+    btn.disabled = false;
     window.Speech.stopSpeaking();
     window.Speech.record().then(function () {
       recordState.recording = true;
-      btn.textContent = "Stop";
+      setSpeakLabel("Stop & play");
       btn.classList.add("listening");
     }).catch(function (err) {
       var code = err && err.code ? err.code : "unknown";
@@ -425,6 +420,22 @@
       if (code === "not-allowed") el.textContent = "Microphone access was blocked. Allow the mic in your browser settings, then try again.";
       else el.textContent = "Recording isn't available on this browser.";
       el.hidden = false;
+      setSpeakLabel("Speak");
+      btn.classList.remove("listening");
+    });
+  }
+
+  function stopRecordingFlow() {
+    var btn = $("btn-speak");
+    window.Speech.stopRecording().then(function (res) {
+      recordState.recording = false;
+      btn.classList.remove("listening");
+      if (res && res.blobURL) {
+        recordState.url = res.blobURL;
+        $("btn-selfgrade").hidden = false;
+        $("btn-play-rec").hidden = false;
+        setSpeakLabel("Record again");
+      }
     });
   }
 
@@ -447,6 +458,7 @@
     if (!attempt) return;
     var item = attempt.lesson.items[attempt.index];
     $("listen-error").hidden = true;
+    $("record-error").hidden = true;
 
     // Unsupported browser: listen-only mode, every item auto "ok".
     if (!supported) {
@@ -456,6 +468,12 @@
     // No mic: "I said it ✓" — auto-grade "ok" without a mic call.
     if (!sttOk) {
       handleResult("ok");
+      return;
+    }
+
+    // Mid-recording: a tap on the speak button stops the recording.
+    if (recordState.recording) {
+      stopRecordingFlow();
       return;
     }
 
@@ -478,10 +496,16 @@
         handleResult(result.grade);
       })
       .catch(function (err) {
+        var code = err && err.code ? err.code : "unknown";
+        speakBtn.classList.remove("listening");
+        // Recognition couldn't produce a transcript: fall back to recording
+        // the user's own voice when that's possible.
+        if ((code === "no-speech" || code === "unknown") && canRecord()) {
+          startRecordingFlow();
+          return;
+        }
         speakBtn.disabled = false;
         speakBtn.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><path d="M12 19v3"/></svg>Speak';
-        speakBtn.classList.remove("listening");
-        var code = err && err.code ? err.code : "unknown";
         // "no-speech" must not lose a heart — just prompt to try again.
         showListenError(listenErrorMessage(code));
       });
@@ -526,7 +550,6 @@
       markSkipped(item.id);
       advance();
     });
-    $("btn-record").addEventListener("click", onRecord);
     $("btn-selfgrade").addEventListener("click", onSelfGrade);
     $("btn-play-rec").addEventListener("click", onPlayRec);
     $("btn-continue").addEventListener("click", function () {
