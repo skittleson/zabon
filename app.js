@@ -269,10 +269,10 @@
     $("prompt-word").textContent = item.dari;
     $("prompt-english").textContent = item.english || "";
     $("prompt-roman").textContent = item.roman || "";
-    $("prompt-roman").hidden = true;
+    $("prompt-roman").hidden = false;
     var romanBtn = $("btn-roman");
-    romanBtn.textContent = "Show phonetics";
-    romanBtn.setAttribute("aria-pressed", "false");
+    romanBtn.textContent = "Hide phonetics";
+    romanBtn.setAttribute("aria-pressed", "true");
     // Auto-play TTS once on item start (no-op when TTS unavailable).
     if (window.Speech && window.Speech.playItem) window.Speech.playItem(item);
   }
