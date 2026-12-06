@@ -365,6 +365,19 @@ html[data-theme="light"] {
 .big-btn-thumb-up:hover,
 .big-btn-thumb-down:hover { background: var(--color-rule); }
 
+.big-btn-record {
+  background: var(--color-paper-3);
+  color: var(--color-ink);
+  border: var(--rule-hair) solid var(--color-rule-2);
+}
+.big-btn-record:hover { background: var(--color-rule); }
+
+.big-btn-record.listening {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+  opacity: 0.85;
+}
+
 .big-btn-reset {
   background: transparent;
   border-color: var(--color-rule);
@@ -380,6 +393,12 @@ html[data-theme="light"] {
 }
 
 /* ---------- feedback ---------- */
+
+.error-msg {
+  color: var(--color-muted);
+  font-size: var(--text-sm);
+  margin: var(--space-xs) 0 0;
+}
 
 .feedback-dari {
   font-size: var(--text-3xl);
