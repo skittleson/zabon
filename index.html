@@ -53,7 +53,6 @@
         <div class="progress" role="progressbar" aria-label="Lesson progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
           <div class="progress-fill" id="progress-fill"></div>
         </div>
-        <div class="hearts" id="hearts" aria-label="Hearts remaining"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7z"/></svg><span id="hearts-count">×3</span></div>
       </div>
 
       <div id="item-view">
@@ -63,33 +62,22 @@
           <p class="prompt-word feedback-dari" id="prompt-word" dir="rtl" lang="fa"></p>
           <p class="prompt-english" id="prompt-english"></p>
           <p class="prompt-roman" id="prompt-roman" hidden></p>
-          <p class="prompt-hint">Read it, then listen. Then say it back.</p>
+          <p class="prompt-hint">Read it, then listen. Mark how it went.</p>
           <button type="button" id="btn-listen" class="big-btn big-btn-listen"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>Listen</button>
-          <button type="button" id="btn-speak" class="big-btn big-btn-speak"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><path d="M12 19v3"/></svg>Speak</button>
+          <button type="button" id="btn-thumb-up" class="big-btn big-btn-thumb-up" aria-label="I got it"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 10v12"/><path d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88z"/></svg>Got it</button>
+          <button type="button" id="btn-thumb-down" class="big-btn big-btn-thumb-down" aria-label="Need work"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 14V2"/><path d="M9 18.12 10 14H4.17a2 2 0 0 1-1.92-2.56l2.33-8A2 2 0 0 1 6.5 2H20a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2.76a2 2 0 0 0-1.79 1.11L12 22a3.13 3.13 0 0 1-3-3.88z"/></svg>Need work</button>
           <button type="button" id="btn-skip" class="big-btn big-btn-skip">Skip</button>
           <button type="button" id="btn-roman" class="big-btn big-btn-roman">Show phonetics</button>
-          <p class="error-msg" id="listen-error" role="alert" hidden></p>
-          <p class="error-msg" id="record-error" role="alert" hidden></p>
         </div>
 
         <div class="feedback-card" id="feedback" aria-live="polite" hidden>
-          <div class="grade-banner" id="grade-banner"></div>
           <p class="feedback-dari" id="fb-dari" dir="rtl" lang="fa"></p>
           <p class="feedback-roman" id="fb-roman"></p>
           <p class="feedback-english" id="fb-english"></p>
-          <button type="button" id="btn-listen-again" class="big-btn big-btn-listen" hidden><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M11 5 6 9H2v6h4l5 4z"/></svg>Listen again</button>
-          <button type="button" id="btn-selfgrade" class="big-btn big-btn-selfgrade" hidden>I got it</button>
-          <button type="button" id="btn-play-rec" class="big-btn big-btn-record" hidden><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M11 5 6 9h4l5 4z"/></svg>Play my voice</button>
           <button type="button" id="btn-continue" class="big-btn big-btn-continue">Continue</button>
         </div>
       </div>
 
-      <div class="fail-card" id="fail-view" hidden>
-        <p class="fail-title">Hearts gone. Retry?</p>
-        <p class="fail-sub">You keep the XP you earned. Try the lesson again with 3 fresh hearts.</p>
-        <button type="button" id="btn-retry" class="big-btn big-btn-continue">Retry</button>
-        <button type="button" id="btn-fail-home" class="big-btn big-btn-listen">Home</button>
-      </div>
     </section>
 
     <!-- ============ PROFILE ============ -->

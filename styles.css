@@ -260,18 +260,6 @@ html[data-theme="light"] {
   transition: transform var(--dur-short) var(--ease-out);
 }
 
-.hearts {
-  flex-shrink: 0;
-  font-weight: 500;
-  font-variant-numeric: tabular-nums;
-  color: var(--color-bad);
-  display: flex;
-  align-items: center;
-  gap: var(--space-2xs);
-}
-
-.hearts svg { width: 18px; height: 18px; fill: var(--color-bad); }
-
 .progress-label {
   text-align: left;
   color: var(--color-muted);
@@ -281,7 +269,6 @@ html[data-theme="light"] {
 
 .prompt-card,
 .feedback-card,
-.fail-card,
 .complete-card {
   background: var(--color-paper-2);
   color: var(--color-ink);
@@ -348,12 +335,10 @@ html[data-theme="light"] {
 }
 .big-btn-listen:hover { background: var(--color-rule); }
 
-.big-btn-speak,
 .big-btn-continue {
   background: var(--color-accent);
   color: var(--color-accent-ink);
 }
-.big-btn-speak:hover,
 .big-btn-continue:hover { background: var(--color-accent-2); }
 
 .big-btn-roman {
@@ -371,21 +356,14 @@ html[data-theme="light"] {
   font-weight: 400;
 }
 .big-btn-skip:hover { color: var(--color-ink); background: var(--color-paper-3); }
-
-.big-btn-record {
+.big-btn-thumb-up,
+.big-btn-thumb-down {
   background: var(--color-paper-3);
   color: var(--color-ink);
   border-color: var(--color-rule-2);
 }
-.big-btn-record:hover { background: var(--color-rule); }
-
-.big-btn-selfgrade {
-  background: transparent;
-  border-color: transparent;
-  color: var(--color-muted);
-  font-weight: 400;
-}
-.big-btn-selfgrade:hover { color: var(--color-ink); background: var(--color-paper-3); }
+.big-btn-thumb-up:hover,
+.big-btn-thumb-down:hover { background: var(--color-rule); }
 
 .big-btn-reset {
   background: transparent;
@@ -401,34 +379,7 @@ html[data-theme="light"] {
   transform: none;
 }
 
-/* listening state: a static accent surface step, no loop */
-.listening {
-  background: var(--color-accent-2) !important;
-  color: var(--color-accent-ink);
-}
-
-.error-msg {
-  color: var(--color-bad-ink);
-  background: var(--color-bad-bg);
-  border-radius: 0;
-  padding: var(--space-sm) var(--space-md);
-  font-size: var(--text-sm);
-  margin: var(--space-md) 0 0;
-}
-
 /* ---------- feedback ---------- */
-
-.grade-banner {
-  border-radius: 0;
-  padding: var(--space-sm) var(--space-md);
-  font-weight: 500;
-  font-size: var(--text-md);
-  margin-bottom: var(--space-lg);
-}
-
-.grade-good { background: var(--color-good-bg); color: var(--color-good-ink); }
-.grade-ok { background: var(--color-warn-bg); color: var(--color-warn-ink); }
-.grade-bad { background: var(--color-bad-bg); color: var(--color-bad-ink); }
 
 .feedback-dari {
   font-size: var(--text-3xl);
@@ -451,18 +402,6 @@ html[data-theme="light"] {
 }
 
 /* ---------- fail / complete ---------- */
-
-.fail-title {
-  font-size: var(--text-xl);
-  font-weight: 500;
-  color: var(--color-bad);
-  margin: 0 0 var(--space-sm);
-}
-
-.fail-sub {
-  color: var(--color-muted);
-  margin: 0 0 var(--space-lg);
-}
 
 .complete-card { padding: var(--space-2xl) var(--space-lg); text-align: center; }
 
