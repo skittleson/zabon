@@ -358,6 +358,21 @@ html[data-theme="light"] {
 }
 .big-btn-skip:hover { color: var(--color-ink); background: var(--color-paper-3); }
 
+.big-btn-record {
+  background: var(--color-paper-3);
+  color: var(--color-ink);
+  border-color: var(--color-rule-2);
+}
+.big-btn-record:hover { background: var(--color-rule); }
+
+.big-btn-selfgrade {
+  background: transparent;
+  border-color: transparent;
+  color: var(--color-muted);
+  font-weight: 400;
+}
+.big-btn-selfgrade:hover { color: var(--color-ink); background: var(--color-paper-3); }
+
 .big-btn[disabled] {
   opacity: 0.55;
   cursor: not-allowed;

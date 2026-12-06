@@ -234,6 +234,17 @@
   // ---------------- lesson attempt state ----------------
 
   var attempt = null; // { lesson, index, hearts, xpEarned }
+  var recordState = { recording: false, url: null, audio: null };
+
+  function canRecord() { return !!(window.Speech && window.Speech.recordSupported); }
+
+  function resetRecording() {
+    recordState.recording = false;
+    if (recordState.url) { URL.revokeObjectURL(recordState.url); recordState.url = null; }
+    if (recordState.audio) { try { recordState.audio.pause(); } catch (e) {} recordState.audio = null; }
+    $("btn-selfgrade").hidden = true;
+    $("btn-play-rec").hidden = true;
+  }
 
   function setHeartsDisplay() {
     $("hearts-count").textContent = "×" + attempt.hearts;
@@ -272,6 +283,9 @@
     var romanBtn = $("btn-roman");
     romanBtn.textContent = "Show phonetics";
     romanBtn.setAttribute("aria-pressed", "false");
+    resetRecording();
+    $("record-error").hidden = true;
+    $("btn-record").hidden = !canRecord();
     if (supported) {
       // Auto-play TTS once on item start (no-op when TTS unavailable).
       window.Speech.playItem(item);
@@ -363,7 +377,9 @@
       case "not-allowed":
         return "Microphone access was blocked. Allow the mic in your browser settings, then try again.";
       case "no-speech":
-        return "Didn't hear anything. Try again.";
+        return canRecord()
+          ? "Didn't hear anything. Tap Record to hear your own voice and mark it done."
+          : "Didn't hear anything. Try again.";
       case "audio-capture":
         return "No microphone found. Plug one in or check your audio settings, then try again.";
       case "network":
@@ -377,6 +393,52 @@
     var el = $("listen-error");
     el.textContent = message;
     el.hidden = false;
+  }
+
+  // ---------------- record button flow ----------------
+
+  function onRecord() {
+    if (!attempt) return;
+    var btn = $("btn-record");
+    if (recordState.recording) {
+      // stop -> show self-grade + playback
+      window.Speech.stopRecording().then(function (res) {
+        recordState.recording = false;
+        btn.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><path d="M12 19v3"/></svg>Record';
+        btn.classList.remove("listening");
+        if (res && res.blobURL) {
+          recordState.url = res.blobURL;
+          $("btn-selfgrade").hidden = false;
+          $("btn-play-rec").hidden = false;
+        }
+      });
+      return;
+    }
+    window.Speech.stopSpeaking();
+    window.Speech.record().then(function () {
+      recordState.recording = true;
+      btn.textContent = "Stop";
+      btn.classList.add("listening");
+    }).catch(function (err) {
+      var code = err && err.code ? err.code : "unknown";
+      var el = $("record-error");
+      if (code === "not-allowed") el.textContent = "Microphone access was blocked. Allow the mic in your browser settings, then try again.";
+      else el.textContent = "Recording isn't available on this browser.";
+      el.hidden = false;
+    });
+  }
+
+  function onSelfGrade() {
+    // treat as said-it-yourself: award "ok" (5 XP), same as the no-STT path
+    handleResult("ok");
+  }
+
+  function onPlayRec() {
+    if (!recordState.url) return;
+    window.Speech.stopSpeaking();
+    if (recordState.audio) { try { recordState.audio.pause(); recordState.audio.currentTime = 0; } catch (e) {} }
+    recordState.audio = new Audio(recordState.url);
+    recordState.audio.play();
   }
 
   // ---------------- speak button flow ----------------
@@ -406,8 +468,11 @@
     var opts = {};
     if (window.APP_META && window.APP_META.locale) opts.lang = window.APP_META.locale;
 
-    window.Speech
-      .listen(opts)
+    // Warm up the mic for 250ms before listening so the first syllable
+    // isn't clipped and the prompt audio has fully stopped.
+    var warmup = new Promise(function (r) { setTimeout(r, 250); });
+    warmup
+      .then(function () { return window.Speech.listen(opts); })
       .then(function (transcript) {
         var result = window.Speech.score(item, transcript);
         handleResult(result.grade);
@@ -461,6 +526,9 @@
       markSkipped(item.id);
       advance();
     });
+    $("btn-record").addEventListener("click", onRecord);
+    $("btn-selfgrade").addEventListener("click", onSelfGrade);
+    $("btn-play-rec").addEventListener("click", onPlayRec);
     $("btn-continue").addEventListener("click", function () {
       if (attempt) advance();
     });

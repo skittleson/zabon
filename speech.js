@@ -107,20 +107,101 @@ window.Speech = (function () {
   }
   function listen(opts) {
     opts = opts || {};
-    var lang = opts.lang || "fa-AF";
-    var timeoutMs = typeof opts.timeoutMs === "number" ? opts.timeoutMs : 8000;
+    var langs = (opts.langs && opts.langs.length) ? opts.langs.slice() : [opts.lang || "fa-AF", "fa-IR", "fa"];
+    var baseTimeout = typeof opts.timeoutMs === "number" ? opts.timeoutMs : 12000;
     return new Promise(function (resolve, reject) {
-      if (!SR) { var e = new Error("Speech recognition unavailable"); e.code = "unsupported"; reject(e); return; }
-      var rec;
-      try { rec = new SR(); } catch (e) { e.code = "unsupported"; reject(e); return; }
-      rec.lang = lang; rec.continuous = false; rec.interimResults = false; rec.maxAlternatives = 1;
-      var done = false, timer;
-      function finish(code, err) { if (done) return; done = true; clearTimeout(timer); err.code = code; reject(err); }
-      timer = setTimeout(function () { finish("no-speech", new Error("timeout")); }, timeoutMs);
-      rec.onresult = function (ev) { if (done) return; var t = ""; try { t = ev.results[0][0].transcript; } catch (e) {} done = true; clearTimeout(timer); resolve(String(t).trim()); };
-      rec.onerror = function (ev) { var code = "unknown"; var m = ev && ev.error; if (m === "not-allowed" || m === "no-speech" || m === "audio-capture" || m === "network" || m === "aborted") code = m; finish(code, new Error(m || "error")); };
-      rec.onend = function () { if (!done) finish("no-speech", new Error("no-speech")); };
-      try { rec.start(); } catch (e) { finish("unsupported", e); }
+      var SRImpl = (typeof window !== "undefined") ? (window.SpeechRecognition || window.webkitSpeechRecognition) : null;
+      if (!SRImpl) { var e = new Error("Speech recognition unavailable"); e.code = "unsupported"; reject(e); return; }
+      var idx = 0;
+      function attempt(l) {
+        if (idx >= langs.length) return;
+        var settled = false, got = false, timer = null;
+        var rec;
+        try { rec = new SRImpl(); } catch (e) { var er = new Error("unsupported"); er.code = "unsupported"; reject(er); return; }
+        rec.lang = l; rec.continuous = false; rec.interimResults = false; rec.maxAlternatives = 1;
+        function clearT() { if (timer) { clearTimeout(timer); timer = null; } }
+        function settle(code, err) {
+          if (settled) return;
+          settled = true;
+          clearT();
+          err = err || new Error("error");
+          err.code = code;
+          reject(err);
+        }
+        function moveNext(code) {
+          if (settled) return;
+          settled = true;
+          clearT();
+          idx++;
+          if (idx < langs.length) { attempt(langs[idx]); return; }
+          var e = new Error(code || "no-speech"); e.code = code || "no-speech"; reject(e);
+        }
+        var attemptTimeout = (idx === 0) ? baseTimeout : Math.min(baseTimeout, 4000);
+        timer = setTimeout(function () { moveNext("no-speech"); }, attemptTimeout);
+        rec.onresult = function (ev) {
+          if (settled) return;
+          var t = "";
+          try { t = ev.results[0][0].transcript; } catch (e) {}
+          settled = true; got = true; clearT();
+          resolve(String(t).trim());
+        };
+        rec.onerror = function (ev) {
+          if (settled) return;
+          var m = ev && ev.error;
+          if (m === "no-speech" || m === "aborted") { moveNext(m); return; }
+          if (m === "not-allowed" || m === "audio-capture" || m === "network" || m === "unsupported") { settle(m, new Error(m)); return; }
+          settle("unknown", new Error(m || "error"));
+        };
+        rec.onend = function () {
+          if (settled || got) return;
+          moveNext("no-speech");
+        };
+        try { rec.start(); } catch (e) { settle("unsupported", e); }
+      }
+      attempt(langs[0]);
+    });
+  }
+  var mediaRecorder = null, recChunks = [], recStream = null;
+  function recordSupported() {
+    return !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.MediaRecorder);
+  }
+  function record() {
+    return new Promise(function (resolve, reject) {
+      if (!recordSupported()) { var e = new Error("Recording unavailable"); e.code = "unsupported"; reject(e); return; }
+      navigator.mediaDevices.getUserMedia({ audio: true }).then(function (stream) {
+        try {
+          mediaRecorder = new MediaRecorder(stream);
+          recChunks = []; recStream = stream;
+          mediaRecorder.ondataavailable = function (ev) { if (ev.data && ev.data.size) recChunks.push(ev.data); };
+          mediaRecorder.start();
+          resolve({ stream: stream, recorder: mediaRecorder });
+        } catch (err) { stream.getTracks().forEach(function (t) { t.stop(); }); err.code = "unsupported"; reject(err); }
+      }).catch(function (err) {
+        // DOMException.code is non-writable in Chromium, so wrap in a new
+        // Error carrying the string code the caller branches on.
+        var name = err && err.name;
+        var code = (name === "NotAllowedError") ? "not-allowed"
+                 : (name === "NotFoundError" || name === "OverconstrainedError") ? "audio-capture"
+                 : "unknown";
+        var wrapped = new Error((err && err.message) || "Recording failed");
+        wrapped.code = code;
+        wrapped.name = name || "Error";
+        reject(wrapped);
+      });
+    });
+  }
+  function stopRecording() {
+    return new Promise(function (resolve) {
+      if (!mediaRecorder || mediaRecorder.state === "inactive") { resolve(null); return; }
+      var mr = mediaRecorder;
+      mr.onstop = function () {
+        var blob = new Blob(recChunks, { type: mr.mimeType || "audio/webm" });
+        var blobURL = URL.createObjectURL(blob);
+        if (recStream) { recStream.getTracks().forEach(function (t) { t.stop(); }); recStream = null; }
+        mediaRecorder = null; recChunks = [];
+        resolve({ blobURL: blobURL, durationMs: 0 });
+      };
+      try { mr.stop(); } catch (e) { resolve(null); }
     });
   }
   return {
@@ -132,6 +213,9 @@ window.Speech = (function () {
     stopSpeaking: stopSpeaking,
     listen: listen,
     score: score,
-    normalize: normalize
+    normalize: normalize,
+    record: record,
+    stopRecording: stopRecording,
+    recordSupported: recordSupported
   };
 })();
