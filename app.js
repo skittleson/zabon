@@ -267,6 +267,11 @@
     var item = attempt.lesson.items[attempt.index];
     $("prompt-word").textContent = item.dari;
     $("prompt-english").textContent = item.english || "";
+    $("prompt-roman").textContent = item.roman || "";
+    $("prompt-roman").hidden = true;
+    var romanBtn = $("btn-roman");
+    romanBtn.textContent = "Show phonetics";
+    romanBtn.setAttribute("aria-pressed", "false");
     if (supported) {
       // Auto-play TTS once on item start (no-op when TTS unavailable).
       window.Speech.playItem(item);
@@ -440,6 +445,15 @@
     });
 
     $("btn-speak").addEventListener("click", onSpeak);
+
+    $("btn-roman").addEventListener("click", function () {
+      var r = $("prompt-roman");
+      var show = r.hidden;
+      r.hidden = !show;
+      var b = $("btn-roman");
+      b.textContent = show ? "Hide phonetics" : "Show phonetics";
+      b.setAttribute("aria-pressed", String(show));
+    });
 
     $("btn-skip").addEventListener("click", function () {
       if (!attempt) return;
