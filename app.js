@@ -245,19 +245,6 @@
 
   var attempt = null; // { lesson, queue, seen, requeues, seenCount }
 
-  var recordState = { recording: false, url: null, audio: null };
-
-  function canRecord() { return !!(window.Speech && window.Speech.recordSupported && window.Speech.recordSupported()); }
-
-  function resetRecording() {
-    recordState.recording = false;
-    if (recordState.url) { URL.revokeObjectURL(recordState.url); recordState.url = null; }
-    if (recordState.audio) { try { recordState.audio.pause(); } catch (e) {} recordState.audio = null; }
-    $("btn-play-rec").hidden = true;
-    $("btn-record-label").textContent = "Record";
-    $("btn-record").classList.remove("listening");
-    $("record-error").hidden = true;
-  }
 
 
   function setProgress() {
@@ -274,8 +261,6 @@
     $("item-view").hidden = false;
     $("prompt-card").hidden = false;
     $("feedback").hidden = true;
-    resetRecording();
-    $("btn-record").hidden = !canRecord();
     $("btn-listen").disabled = false;
     attempt.seenCount += 1;
     attempt.seen[attempt.queue[0].id] = true;
@@ -319,43 +304,6 @@
   // ---------------- marking & feedback ----------------
 
 
-  function onRecord() {
-    if (!attempt) return;
-    var btn = $("btn-record");
-    if (recordState.recording) {
-      // stop -> reveal playback on the feedback card
-      window.Speech.stopRecording().then(function (res) {
-        recordState.recording = false;
-        $("btn-record-label").textContent = "Record";
-        btn.classList.remove("listening");
-        if (res && res.blobURL) {
-          recordState.url = res.blobURL;
-          $("btn-play-rec").hidden = false;
-        }
-      });
-      return;
-    }
-    window.Speech.stopSpeaking();
-    window.Speech.record().then(function () {
-      recordState.recording = true;
-      $("btn-record-label").textContent = "Stop & play";
-      btn.classList.add("listening");
-    }).catch(function (err) {
-      var code = err && err.code ? err.code : "unknown";
-      var el = $("record-error");
-      if (code === "not-allowed") el.textContent = "Microphone access was blocked. Allow the mic in your browser settings, then try again.";
-      else el.textContent = "Recording isn't available on this browser.";
-      el.hidden = false;
-    });
-  }
-
-  function onPlayRec() {
-    if (!recordState.url) return;
-    window.Speech.stopSpeaking();
-    if (recordState.audio) { try { recordState.audio.pause(); recordState.audio.currentTime = 0; } catch (e) {} }
-    recordState.audio = new Audio(recordState.url);
-    recordState.audio.play();
-  }
 
   function markItem(grade) {
     var item = attempt.queue[0];
@@ -432,8 +380,6 @@
 
     $("btn-thumb-up").addEventListener("click", function () { if (attempt) markItem("good"); });
     $("btn-thumb-down").addEventListener("click", function () { if (attempt) markItem("bad"); });
-    $("btn-record").addEventListener("click", onRecord);
-    $("btn-play-rec").addEventListener("click", onPlayRec);
 
     $("btn-roman").addEventListener("click", function () {
       var r = $("prompt-roman");
