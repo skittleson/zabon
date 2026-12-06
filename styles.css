@@ -70,6 +70,20 @@ html[data-theme="light"] {
   font-size: var(--text-md);
 }
 
+.btn-profile {
+  font-size: var(--text-sm);
+  color: var(--color-muted);
+  padding: var(--space-2xs) var(--space-sm);
+  border: var(--rule-hair) solid var(--color-rule);
+  border-radius: 0;
+  background: transparent;
+  cursor: pointer;
+  transition: background-color var(--dur-short) var(--ease-out);
+}
+
+.btn-profile:hover { color: var(--color-ink); background: var(--color-paper-2); }
+.btn-profile:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+
 #banners { margin: var(--space-md) 0 0; }
 
 .banner {
@@ -373,6 +387,14 @@ html[data-theme="light"] {
 }
 .big-btn-selfgrade:hover { color: var(--color-ink); background: var(--color-paper-3); }
 
+.big-btn-reset {
+  background: transparent;
+  border-color: var(--color-rule);
+  color: var(--color-muted);
+  margin-top: var(--space-lg);
+}
+.big-btn-reset:hover { color: var(--color-ink); background: var(--color-paper-3); }
+
 .big-btn[disabled] {
   opacity: 0.55;
   cursor: not-allowed;
@@ -463,6 +485,58 @@ html[data-theme="light"] {
 .complete-streak {
   color: var(--color-muted);
   margin: var(--space-2xs) 0 var(--space-xl);
+}
+
+/* ---------- profile ---------- */
+
+.profile-card {
+  position: relative;
+  background: var(--color-paper-2);
+  color: var(--color-ink);
+  border: var(--rule-hair) solid var(--color-rule);
+  padding: var(--space-xl);
+}
+
+.profile-card #btn-profile-back {
+  position: absolute;
+  top: var(--space-md);
+  right: var(--space-md);
+}
+
+.profile-title {
+  font-size: var(--text-section);
+  font-weight: var(--display-weight);
+  color: var(--color-ink);
+  margin: 0 0 var(--space-md);
+}
+
+.profile-stats {
+  display: flex;
+  gap: 0;
+  margin: var(--space-md) 0;
+}
+
+.profile-breakdown { margin: var(--space-md) 0; }
+
+.profile-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: var(--space-2xs) 0;
+  border-bottom: var(--rule-hair) solid var(--color-rule);
+}
+
+.profile-row:last-child { border-bottom: 0; }
+
+.profile-row-label {
+  color: var(--color-muted);
+  font-size: var(--text-sm);
+}
+
+.profile-row-value {
+  color: var(--color-ink);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
 }
 
 /* ---------- theme toggle ---------- */

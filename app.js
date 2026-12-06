@@ -85,10 +85,6 @@
     var state = loadState();
     if (grade === "good") state.xp += 10;
     else if (grade === "ok") state.xp += 5;
-    if (attempt && (grade === "good" || grade === "ok")) {
-      var itemId = attempt.lesson.items[attempt.index].id;
-      state.itemProgress[itemId] = grade;
-    }
     saveState(state);
   }
 
@@ -122,7 +118,8 @@
   var screens = {
     home: $("screen-home"),
     lesson: $("screen-lesson"),
-    complete: $("screen-complete")
+    complete: $("screen-complete"),
+    profile: $("screen-profile")
   };
 
   function showScreen(name) {
@@ -225,6 +222,48 @@
     });
   }
 
+  function renderProfile() {
+    var state = loadState();
+    $("profile-xp").textContent = String(state.xp);
+    $("profile-streak").textContent = String(state.streak);
+    $("profile-done").textContent = String(Object.keys(state.completedLessons).length);
+    var items = [];
+    (window.LESSONS || []).forEach(function (l) { l.items.forEach(function (it) { items.push(it); }); });
+    var good = 0, okc = 0, bad = 0, skipped = 0, untouched = 0;
+    items.forEach(function (it) {
+      var p = state.itemProgress[it.id];
+      if (p === "skipped") skipped++;
+      else if (p && typeof p === "object") {
+        if (p.grade === "good") good++;
+        else if (p.grade === "ok") okc++;
+        else if (p.grade === "bad") bad++;
+        else untouched++;
+      } else untouched++;
+    });
+    var host = $("profile-breakdown");
+    host.innerHTML = "";
+    var rows = [
+      ["Mastered", good],
+      ["Close", okc],
+      ["Need work", bad],
+      ["Skipped", skipped],
+      ["Not tried", untouched]
+    ];
+    rows.forEach(function (r) {
+      var row = document.createElement("div");
+      row.className = "profile-row";
+      var label = document.createElement("span");
+      label.className = "profile-row-label";
+      label.textContent = r[0];
+      var val = document.createElement("span");
+      val.className = "profile-row-value";
+      val.textContent = String(r[1]);
+      row.appendChild(label);
+      row.appendChild(val);
+      host.appendChild(row);
+    });
+  }
+
   function goHome() {
     renderStats();
     renderLessonCards();
@@ -233,7 +272,7 @@
 
   // ---------------- lesson attempt state ----------------
 
-  var attempt = null; // { lesson, index, hearts, xpEarned }
+  var attempt = null; // { lesson, queue, seen, hearts, xpEarned, requeues, seenCount }
   var recordState = { recording: false, url: null, audio: null };
 
   function canRecord() { return !!(window.Speech && window.Speech.recordSupported); }
@@ -253,13 +292,13 @@
   }
 
   function setProgress() {
-    var total = attempt.lesson.items.length;
-    var done = attempt.index;
+    var total = attempt.seenCount + attempt.queue.length;
+    var done = Math.max(0, attempt.seenCount - 1);
     var pct = Math.round((done / total) * 100);
     $("progress-fill").style.transform = "scaleX(" + pct / 100 + ")";
     var bar = document.querySelector(".progress");
     bar.setAttribute("aria-valuenow", String(pct));
-    $("progress-label").textContent = "Item " + Math.min(done + 1, total) + " of " + total;
+    $("progress-label").textContent = "Item " + attempt.seenCount + " of " + total;
   }
 
   function showPrompt() {
@@ -276,8 +315,10 @@
     speakBtn.classList.remove("listening");
     if (!sttOk) speakBtn.innerHTML = 'I said it <svg class="icon-inline" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>';
     else speakBtn.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><path d="M12 19v3"/></svg>Speak';
+    attempt.seenCount += 1;
+    attempt.seen[attempt.queue[0].id] = true;
     setProgress();
-    var item = attempt.lesson.items[attempt.index];
+    var item = attempt.queue[0];
     $("prompt-word").textContent = item.dari;
     $("prompt-english").textContent = item.english || "";
     $("prompt-roman").textContent = item.roman || "";
@@ -297,9 +338,12 @@
   function startLesson(lesson) {
     attempt = {
       lesson: lesson,
-      index: 0,
+      queue: lesson.items.slice(),
+      seen: {},
       hearts: MAX_HEARTS,
-      xpEarned: 0
+      xpEarned: 0,
+      requeues: {},
+      seenCount: 0
     };
     setHeartsDisplay();
     showPrompt();
@@ -325,7 +369,7 @@
   };
 
   function handleResult(grade) {
-    var item = attempt.lesson.items[attempt.index];
+    var item = attempt.queue[0];
 
     // XP is awarded per item at grade time.
     if (grade !== "bad") {
@@ -355,6 +399,27 @@
         return;
       }
     }
+
+    // Record best grade + presentation count.
+    var pstate = loadState();
+    var prev = pstate.itemProgress[item.id];
+    var tries = (prev && typeof prev === "object" ? prev.tries : 0) + 1;
+    var best = prev && typeof prev === "object" && prev.grade === "good" ? "good"
+             : prev && typeof prev === "object" && prev.grade === "ok" && grade !== "bad" ? "ok"
+             : grade;
+    pstate.itemProgress[item.id] = { grade: best, tries: tries };
+    saveState(pstate);
+
+    // Re-queue bad items that have re-queues remaining.
+    if (grade === "bad") {
+      var rc = attempt.requeues[item.id] || 0;
+      if (rc < 2) {
+        attempt.requeues[item.id] = rc + 1;
+        attempt.queue.shift();
+        var pos = Math.min(attempt.queue.length, 2);
+        attempt.queue.splice(pos, 0, item);
+      }
+    }
   }
 
   function showFailScreen() {
@@ -364,8 +429,8 @@
   }
 
   function advance() {
-    attempt.index += 1;
-    if (attempt.index >= attempt.lesson.items.length) {
+    attempt.queue.shift();
+    if (attempt.queue.length === 0) {
       finishLesson();
     } else {
       showPrompt();
@@ -456,7 +521,7 @@
 
   function onSpeak() {
     if (!attempt) return;
-    var item = attempt.lesson.items[attempt.index];
+    var item = attempt.queue[0];
     $("listen-error").hidden = true;
     $("record-error").hidden = true;
 
@@ -521,15 +586,27 @@
       applyTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark");
     });
 
+    $("btn-profile").addEventListener("click", function () {
+      renderProfile();
+      showScreen("profile");
+    });
+    $("btn-profile-back").addEventListener("click", goHome);
+    $("btn-reset-progress").addEventListener("click", function () {
+      if (window.confirm("Reset all progress? This clears XP, streak, completed lessons and item history.")) {
+        localStorage.removeItem("zabon.v1");
+        goHome();
+      }
+    });
+
     $("btn-listen").addEventListener("click", function () {
       if (!attempt) return;
-      var item = attempt.lesson.items[attempt.index];
+      var item = attempt.queue[0];
       window.Speech.playItem(item);
     });
 
     $("btn-listen-again").addEventListener("click", function () {
       if (!attempt) return;
-      var item = attempt.lesson.items[attempt.index];
+      var item = attempt.queue[0];
       window.Speech.playItem(item);
     });
 
@@ -546,7 +623,7 @@
 
     $("btn-skip").addEventListener("click", function () {
       if (!attempt) return;
-      var item = attempt.lesson.items[attempt.index];
+      var item = attempt.queue[0];
       markSkipped(item.id);
       advance();
     });
