@@ -308,8 +308,8 @@
   "provenance": "Microsoft Edge TTS fa-IR-DilaraNeural (synthetic fallback)"
  },
  "_meta": {
-  "nativeCount": 20,
-  "ttsCount": 84,
+  "nativeCount": 18,
+  "ttsCount": 86,
   "iamCredit": "Native Dari audio: International Assistance Mission (IAM) Afghanistan language course, https://www.iam-afghanistan.org — licensed CC BY-NC-SA 3.0. Clips extracted, loudness-normalized, and verified by re-transcription.",
   "license": "CC BY-NC-SA 3.0",
   "updatedAt": "2026-12-05"
@@ -329,18 +329,18 @@
   "provenance": "IAM Afghanistan — Listening Exercise 6.2 (isolated word)"
  },
  "v8b": {
-  "text": "chāh",
+  "text": "آرام",
   "file": "v8b.mp3",
-  "bytes": 20941,
-  "source": "iam-native",
-  "provenance": "IAM Afghanistan — Listening Exercise 7.4 (isolated word)"
+  "bytes": 11232,
+  "source": "tts",
+  "provenance": "Microsoft Edge TTS fa-IR-DilaraNeural (synthetic fallback)"
  },
  "v9b": {
-  "text": "kasīf",
+  "text": "پادشاه",
   "file": "v9b.mp3",
-  "bytes": 26792,
-  "source": "iam-native",
-  "provenance": "IAM Afghanistan — Listening Exercise 6.4 (isolated word)"
+  "bytes": 11232,
+  "source": "tts",
+  "provenance": "Microsoft Edge TTS fa-IR-DilaraNeural (synthetic fallback)"
  },
  "v10a": {
   "text": "birinj dārim",
