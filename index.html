@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Zabon is a voice-only Dari language app: listen to a phrase, say it back, get graded.">
+  <meta name="description" content="Zabon is a voice-only Dari language app: hear a phrase, see it in Dari and English, and check yourself.">
   <title>زبان · Zabon</title>
   <link rel="stylesheet" href="styles.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -22,11 +22,9 @@
     <section id="screen-home" class="screen active" aria-label="Lessons">
       <header class="home-header">
         <h1 class="app-title">زبان · Zabon</h1>
-        <p class="app-subtitle">Learn Dari by listening and speaking</p>
+        <p class="app-subtitle">Learn Dari by listening</p>
         <button type="button" id="btn-profile" class="btn-profile" aria-label="View your profile">Profile</button>
       </header>
-
-      <div id="banners"></div>
 
       <div class="stats-row" aria-label="Your progress">
         <div class="stat">
@@ -96,7 +94,6 @@
 
     <section id="screen-complete" class="screen" aria-label="Lesson complete">
       <div class="complete-card">
-        <p class="complete-emoji" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v2M5.6 5.6l1.4 1.4M3 12h2M19 12h2M17 5.6l-1.4 1.4"/><path d="M7 20h10"/><path d="M9 17h6a3 3 0 0 0 3-3v-1a6 6 0 0 0-12 0v1a3 3 0 0 0 3 3z"/></svg></p>
         <h2>Lesson complete!</h2>
         <p class="complete-xp" id="complete-xp"></p>
         <p class="complete-streak" id="complete-streak"></p>

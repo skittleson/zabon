@@ -87,8 +87,6 @@ html[data-theme="light"] {
 .btn-profile:hover { color: var(--color-ink); background: var(--color-paper-2); }
 .btn-profile:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
 
-#banners { margin: var(--space-md) 0 0; }
-
 .banner {
   border-radius: 0;
   padding: var(--space-sm) var(--space-md);
@@ -395,8 +393,6 @@ html[data-theme="light"] {
 /* ---------- fail / complete ---------- */
 
 .complete-card { padding: var(--space-2xl) var(--space-lg); text-align: center; }
-
-.complete-emoji { display: none; }
 
 .complete-card h2 {
   color: var(--color-ink);

@@ -1,21 +1,24 @@
 # زبان — Zabon
 
 A **voice-only** Dari language-learning app, in the style of Duolingo — but with
-no typing at all. You listen to a phrase spoken in Dari, repeat it out loud, and
-the app grades your pronunciation.
+no typing at all. You listen to a phrase spoken in Dari, read it on screen, and
+tap whether you got it. No microphone, no recording — the app never listens.
 
 ## How it works
 
 1. Pick a lesson (greetings, politeness, introductions, numbers, family, food).
-2. The app speaks a phrase in Dari — native speaker recordings where available,
-   browser text-to-speech (`fa-AF`/`fa-IR`) as fallback.
-3. Tap **Speak** and say the phrase back — speech recognition grades it.
-   Stuck? Tap **Skip** to move on (no XP, no heart lost).
-4. Earn XP (+10 exact, +5 close), keep your daily streak, and mind your 3 hearts.
-   Per-item progress (answered / skipped) is tracked in `localStorage`.
+2. A card shows the phrase in Dari with romanization and English; the audio
+   auto-plays — native speaker recordings where available, browser
+   text-to-speech (`fa-IR`) as fallback.
+3. Tap 👍 **Got it** (+10 XP) or 👎 **Need work** (0 XP — the word comes back
+   a couple of cards later, up to twice) to reveal the feedback card, then tap
+   **Continue**. **Skip** moves on with no feedback and no XP.
+4. Keep your daily streak. Per-item progress (Mastered / Need work / Skipped /
+   Not tried) and XP are tracked in `localStorage`; the Profile screen shows the
+   breakdown and a "Reset all progress" button.
 
-Everything runs in the browser: the Web Speech API for voice, `localStorage` for
-progress. No backend, no accounts, no build step, no frameworks.
+Everything runs in the browser: `localStorage` for progress. No backend, no
+accounts, no build step, no frameworks.
 
 ## Design
 
@@ -28,15 +31,14 @@ re-derived from the same tokens. The choice persists in
 
 ## Run it
 
-The microphone requires a secure context, so serve it from localhost:
+It's a static site — serve any directory, e.g.:
 
 ```bash
 python3 -m http.server 8347
 ```
 
-Then open <http://127.0.0.1:8347> in Chrome or Edge (best Web Speech support)
-and allow microphone access when prompted. Browsers without speech recognition
-fall back to listen-and-repeat mode automatically.
+Then open <http://127.0.0.1:8347> in Chrome or Edge. Audio works everywhere;
+the bundled MP3s play first and browser speech synthesis covers anything missing.
 
 ## Lessons
 
@@ -63,13 +65,13 @@ fall back to listen-and-repeat mode automatically.
 
 | File | Role |
 |---|---|
-| `index.html` | Three screens: home, lesson, complete |
+| `index.html` | Four screens: home, lesson, complete, profile |
 | `styles.css` | Midnight design system (dark-first, square-cut surfaces, azure accent) |
 | `tokens.css` | Design tokens: colors (oklch), type scale, spacing, motion |
 | `base.css` | Base element rules from the design system (focus rings, reduced motion) |
-| `app.js` | Lesson flow, XP / streak / hearts, persistence |
+| `app.js` | Lesson flow, XP / streak / item progress, persistence |
 | `lessons.js` | Lesson content (`window.LESSONS`) |
-| `speech.js` | TTS + speech recognition + scoring (`window.Speech`) |
+| `speech.js` | TTS + bundled-audio playback (`window.Speech`) |
 | `SHARED-CONTRACT.md` | The interface contract the modules were built against |
 
 ## Audio credits

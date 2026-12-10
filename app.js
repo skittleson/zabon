@@ -11,7 +11,6 @@
     localStorage.setItem("zabon.theme", t);
     var b = document.getElementById("btn-theme");
     if (b) {
-      b.classList.toggle("theme-light", t === "light");
       b.setAttribute("aria-label", t === "dark" ? "Switch to light mode" : "Switch to dark mode");
     }
   }

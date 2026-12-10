@@ -1,14 +1,15 @@
 # Zabon — SHARED CONTRACT (v1, 2026-12-05)
 
 Voice-only Dari learning app. **No typing inputs anywhere.** The user listens
-to Dari (TTS) and speaks it back (speech recognition). All state in localStorage.
+to Dari (bundled audio + TTS) and taps 👍 Got it / 👎 Need work — no speech
+recognition, no recording. All state in localStorage.
 
 ## Files (all in this directory, flat)
 
 | File         | Owner        | Role |
 |--------------|--------------|------|
 | `lessons.js` | thinkingcap  | `window.LESSONS` data — EXACT content below, transcribe verbatim |
-| `speech.js`  | thinkingcap  | `window.Speech` voice engine (TTS + STT + scoring) |
+| `speech.js`  | thinkingcap  | `window.Speech` voice engine (TTS + bundled-audio playback only) |
 | `index.html` | caveling     | markup for 3 screens |
 | `styles.css` | caveling     | Duolingo-like styling |
 | `app.js`     | caveling     | flow, game logic, persistence |
@@ -27,7 +28,7 @@ to Dari (TTS) and speaks it back (speech recognition). All state in localStorage
 window.APP_META = {
   name: "زبان — Zabon",
   language: "Dari",
-  locale: "fa-AF",          // speech recognition language
+  locale: "fa-AF",          // display locale hint
   ttsLocales: ["fa-AF", "fa-IR"], // TTS voice preference order
   version: 1
 };
@@ -122,55 +123,26 @@ window.LESSONS = [
 
 ## window.Speech (API — app.js depends on this EXACTLY)
 
+Playback only: bundled-audio MP3s first, browser speech synthesis as fallback.
+No recording, no speech recognition, no scoring.
+
 ```js
 window.Speech = {
-  supported: boolean,     // true if speechSynthesis OR recognition exists
+  supported: boolean,     // true if speechSynthesis exists
   ttsAvailable: boolean,  // window.speechSynthesis exists
-  sttAvailable: boolean,  // (webkit)SpeechRecognition exists
 
-  // Play text aloud. Pick voice: first voice whose lang starts with any of
-  // ttsLocales; else any voice whose lang starts with "fa"; else default voice.
+  // Play text aloud via TTS. Pick voice: first voice whose lang starts with
+  // any of ttsLocales; else any voice whose lang starts with "fa"; else
+  // default voice.
   // opts: { rate?: number (0.5..2, default 0.9), onend?: function }
   // Must cancel any previous speech before starting.
   speak(text, opts) -> void,
 
   stopSpeaking() -> void,
 
-  // Record one utterance. Uses SpeechRecognition with:
-  //   lang = opts.lang || "fa-AF"; continuous = false; interimResults = false;
-  //   maxAlternatives = 1.
-  // Resolves with the final transcript string (trimmed).
-  // Rejects with Error whose .code is one of:
-  //   "not-allowed" (mic permission denied), "no-speech", "audio-capture",
-  //   "network", "unsupported", "aborted", "unknown".
-  // opts: { lang?: string, timeoutMs?: number (default 8000) }
-  listen(opts) -> Promise<string>,
-
-  // Score a spoken attempt against a lesson item.
-  // item = { dari, roman } from LESSONS. said = transcript string.
-  // Algorithm:
-  //   1. norm(s) = NFD-decompose, strip combining marks (\p{Mn} or U+0300-U+036F),
-  //      then map: š→s, ḥ→h, ṣ→s, ṭ→t, ẓ→z, ġ→g, č→ch, ŋ→n, ʿ→'', '→'',
-  //      Persian/Arabic digits ۰-۹/٠-٩ → 0-9, drop ZWNJ (U+200C), tatweel (U+0640),
-  //      punctuation, diacritic-free leftovers; lowercase; collapse whitespace; trim.
-  //      NOTE: after NFD+strip, ā→a ī→i ū→u ē→e automatically.
-  //   2. targetDari = norm(item.dari), targetRoman = norm(item.roman).
-  //      saidNorm = norm(said).
-  //   3. exact = (saidNorm === targetDari || saidNorm === targetRoman) -> ratio 1.
-  //   4. else token overlap: tokens = targetDari.split(/\s+/) (and also targetRoman
-  //      tokens); matched = count of target tokens present in saidNorm as substring
-  //      OR word-equal; ratio = matched / max(targetDariTokens, targetRomanTokens)?
-  //      NO — keep it simple and deterministic:
-  //        ratioDari   = overlap(targetDariTokens,   saidNorm)
-  //        ratioRoman  = overlap(targetRomanTokens,  saidNorm)
-  //        overlap(tokens, s) = tokens.filter(t => s.includes(t)).length / tokens.length
-  //        ratio = Math.max(ratioDari, ratioRoman)
-  //   5. grade: ratio >= 0.8 -> "good"; >= 0.5 -> "ok"; else "bad".
-  // Returns { ratio: number (0..1, rounded to 2 decimals), grade: "good"|"ok"|"bad" }.
-  // Empty/whitespace said -> { ratio: 0, grade: "bad" }.
-  score(item, said) -> { ratio, grade },
-
-  normalize(text) -> string  // the norm() described above; exported for testing
+  // Play the audio for a lesson item. Bundled MP3 from audio/<id>.mp3 first
+  // (per audio/manifest.json); on playback failure fall back to TTS.
+  playItem(item, opts) -> void
 };
 ```
 
@@ -186,42 +158,46 @@ window.Speech = {
   xp: number,                    // total XP earned
   streak: number,                // consecutive days with >=1 completed lesson
   lastPlayed: "YYYY-MM-DD" | null, // local date of last completion
-  completedLessons: { [lessonId]: true }
+  completedLessons: { [lessonId]: true },
+  itemProgress: {                // per-item record
+    [itemId]: { grade: "good" | "bad", tries: number } | "skipped"
+  }
 }
 ```
 
 Rules:
-- +10 XP for each item graded "good", +5 for "ok", +0 for "bad" (XP is awarded
-  per item at grade time, not only on completion).
+- +10 XP only for 👍 "Got it" (grade "good"); 👎 "Need work" gives 0 XP.
+  XP is awarded at tap time, not only on completion.
+- `itemProgress[itemId]` keeps the BEST grade and a tries count: once an item
+  is "good" it stays "good" ("Need work" never demotes it). "skipped" only
+  applies while the item has no graded record — skipping never overwrites a
+  graded entry.
+- 👎 "Need work" re-presents the word ~2 cards later in the same lesson, at
+  most twice extra.
 - On lesson completion: if `lastPlayed` is not today -> streak = (lastPlayed is
   yesterday ? streak + 1 : 1), set `lastPlayed` to today. If already played
   today, leave streak unchanged.
-- Hearts: 3 per lesson attempt, in-memory only (NOT persisted). 3 "bad" grades
-  in one attempt -> lesson failed screen -> retry resets hearts to 3.
+- Theme toggles persist separately under `zabon.theme`.
 
 ## UI screens & flow (app.js / index.html)
 
-1. **Home** (`#screen-home`): app title "زبان — Zabon", stats row (XP, 🔥 streak,
-   ✓ completed count), then one card per lesson: level badge, title, dariTitle,
-   description, completion checkmark if done. Clicking a card starts the lesson.
-   If `!Speech.sttAvailable`: show a banner "Mic recognition isn't supported in
-   this browser — lessons switch to listen-and-repeat mode" and Speak buttons
-   become "I said it ✓" (auto-grade "ok", no mic call). If `!Speech.supported`:
-   red banner, still allow lessons in listen-only mode (every item auto "ok").
+1. **Home** (`#screen-home`): app title "زبان — Zabon", stats row (XP, day
+    streak, ✓ completed count), a Profile button, then one card per lesson:
+    level badge, title, dariTitle, description, completion checkmark if done.
+    Clicking a card starts the lesson.
 2. **Lesson** (`#screen-lesson`): top bar = ✕ back (confirm-free, abandons
-   attempt), progress bar (item index / total), hearts (❤️ xN). Item card shows
-   NO Dari text before answering — only: a big 🔊 Listen button (replays TTS),
-   and a big 🎤 Speak button. On item start, auto-play TTS once.
-   Speak flow: button becomes "Listening…" (pulsing), mic records; on result ->
-   `Speech.score(item, transcript)` -> feedback panel reveals the item: big Dari
-   (dir="rtl"), roman, english, and a grade banner:
-   good = "✅ آفرین!" green; ok = "👍 نزدیک بود — almost!" amber;
-   bad = "❌ دوباره — try to hear it again" red, then offer "🔊 Listen again".
-   Continue button advances. Bad grade: lose a heart; hearts 0 -> fail screen
-   ("Hearts gone — retry?") with Retry (restart lesson, hearts 3, XP kept) and
-   Home buttons.
-3. **Complete** (`#screen-complete`): "Lesson complete!" XP earned this lesson,
-   streak, buttons: Back to lessons. Mark lesson completed.
+    attempt), progress bar (item index / total). The prompt card shows the item
+    — Dari (dir="rtl"), romanization, english — and audio auto-plays
+    (`Speech.playItem`: bundled MP3 first, TTS fallback). Buttons: 🔊 Listen
+    (replay), 👍 **Got it** (+10 XP), 👎 **Need work** (0 XP, word re-presented
+    ~2 cards later, max twice), **Skip** (no feedback, no XP, records "skipped"
+    only if not already graded). Tapping a thumb reveals the feedback card and
+    a **Continue** button advances.
+3. **Profile** (`#screen-profile`): XP, day streak, lessons completed, per-item
+    breakdown (Mastered / Need work / Skipped / Not tried), and a
+    "Reset all progress" button with confirmation (clears `zabon.v1`).
+4. **Complete** (`#screen-complete`): "Lesson complete!" XP earned this lesson,
+    streak, buttons: Back to lessons. Mark lesson completed.
 
 All screens are `<section>`s toggled with a `.active` class; only one visible.
 `aria-live="polite"` on the feedback region. RTL (`dir="rtl"`) on Dari text only.
