@@ -78,6 +78,9 @@ html[data-theme="light"] {
   border-radius: 0;
   background: transparent;
   cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   transition: background-color var(--dur-short) var(--ease-out);
 }
 
@@ -427,7 +430,7 @@ html[data-theme="light"] {
 .profile-card #btn-profile-back {
   position: absolute;
   top: var(--space-md);
-  right: var(--space-md);
+  left: var(--space-md);
 }
 
 .profile-title {

@@ -94,7 +94,9 @@
 
   function markSkipped(itemId) {
     var state = loadState();
-    state.itemProgress[itemId] = "skipped";
+    if (typeof state.itemProgress[itemId] !== "object") {
+      state.itemProgress[itemId] = "skipped";
+    }
     saveState(state);
   }
 
@@ -200,13 +202,12 @@
     $("profile-done").textContent = String(Object.keys(state.completedLessons).length);
     var items = [];
     (window.LESSONS || []).forEach(function (l) { l.items.forEach(function (it) { items.push(it); }); });
-    var good = 0, okc = 0, bad = 0, skipped = 0, untouched = 0;
+    var good = 0, bad = 0, skipped = 0, untouched = 0;
     items.forEach(function (it) {
       var p = state.itemProgress[it.id];
       if (p === "skipped") skipped++;
       else if (p && typeof p === "object") {
         if (p.grade === "good") good++;
-        else if (p.grade === "ok") okc++;
         else if (p.grade === "bad") bad++;
         else untouched++;
       } else untouched++;
@@ -215,7 +216,6 @@
     host.innerHTML = "";
     var rows = [
       ["Mastered", good],
-      ["Close", okc],
       ["Need work", bad],
       ["Skipped", skipped],
       ["Not tried", untouched]
@@ -258,6 +258,7 @@
   }
 
   function showPrompt() {
+    attempt.locked = false;
     $("item-view").hidden = false;
     $("prompt-card").hidden = false;
     $("feedback").hidden = true;
@@ -303,7 +304,10 @@
 
 
   function markItem(grade) {
+    if (attempt.locked) return;
+    attempt.locked = true;
     var item = attempt.queue[0];
+    attempt.pendingGrade = grade;
     // XP: thumbs up only
     if (grade === "good") {
       var s = loadState();
@@ -324,20 +328,17 @@
     $("fb-roman").textContent = item.roman;
     $("fb-english").textContent = item.english;
     $("btn-continue").focus();
-    // Re-queue bad items (max 2 extra presentations)
-    if (grade === "bad") {
-      var rc = attempt.requeues[item.id] || 0;
-      if (rc < 2) {
-        attempt.requeues[item.id] = rc + 1;
-        attempt.queue.shift();
-        var pos = Math.min(attempt.queue.length, 2);
-        attempt.queue.splice(pos, 0, item);
-      }
-    }
   }
 
   function advance() {
+    var item = attempt.queue[0];
     attempt.queue.shift();
+    if (attempt.pendingGrade === "bad" && (attempt.requeues[item.id] || 0) < 2) {
+      attempt.requeues[item.id] = (attempt.requeues[item.id] || 0) + 1;
+      var pos = Math.min(attempt.queue.length, 2);
+      attempt.queue.splice(pos, 0, item);
+    }
+    attempt.pendingGrade = null;
     if (attempt.queue.length === 0) {
       finishLesson();
     } else {
