@@ -76,11 +76,17 @@ the bundled MP3s play first and browser speech synthesis covers anything missing
 
 ## Audio credits
 
-20 of the 104 phrases use **native Dari-speaker audio** extracted from the
-International Assistance Mission (IAM) Afghanistan language course
-(<https://www.iam-afghanistan.org>), licensed under
-[CC BY-NC-SA 3.0](https://creativecommons.org/licenses/by-nc-sa/3.0/).
-Clips were cut at word-timestamp alignments, loudness-normalized, and
-verified by re-transcription before shipping. The remaining phrases use
-Microsoft Edge TTS (`fa-IR-DilaraNeural`) as a synthetic fallback.
-See `audio/manifest.json` for per-clip provenance.
+85 of the 104 phrases use **native Dari-speaker audio**:
+
+- **67 clips from [Forvo](https://forvo.com/languages/prs/)** — native speaker
+  recordings, licensed [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/).
+  Each speaker is credited on the word's Forvo page (linked per clip in
+  `audio/manifest.json`); clips were loudness-normalized to match bundled audio.
+- **18 clips from the International Assistance Mission (IAM)** Afghanistan
+  language course (<https://www.iam-afghanistan.org>), licensed
+  [CC BY-NC-SA 3.0](https://creativecommons.org/licenses/by-nc-sa/3.0/).
+  Cut at word-timestamp alignments, loudness-normalized, verified by re-transcription.
+
+The remaining 19 phrases use Microsoft Edge TTS (`fa-IR-DilaraNeural`) as a
+synthetic fallback — mostly multi-word sentences Forvo lacks. See
+`audio/manifest.json` for per-clip provenance.

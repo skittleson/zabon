@@ -1,4 +1,130 @@
 {
+ "e1": {
+  "text": "نان",
+  "file": "e1.mp3",
+  "bytes": 24352,
+  "source": "iam-native",
+  "provenance": "IAM Afghanistan — Listening Exercise 1.4 (isolated word)"
+ },
+ "e10": {
+  "text": "نوش جان",
+  "file": "e10.mp3",
+  "bytes": 30476,
+  "source": "forvo-native",
+  "provenance": "Forvo — native Dari speaker (CC BY-NC-SA 4.0); https://forvo.com/word/%D9%86%D9%88%D8%B4%20%D8%AC%D8%A7%D9%86/"
+ },
+ "e2": {
+  "text": "آب",
+  "file": "e2.mp3",
+  "bytes": 21426,
+  "source": "iam-native",
+  "provenance": "IAM Afghanistan — Listening Exercise 1.1 (isolated word)"
+ },
+ "e3": {
+  "text": "چای",
+  "file": "e3.mp3",
+  "bytes": 17022,
+  "source": "iam-native",
+  "provenance": "IAM Afghanistan — Cooking rice (dialogue)"
+ },
+ "e4": {
+  "text": "برنجی",
+  "file": "e4.mp3",
+  "bytes": 15947,
+  "source": "forvo-native",
+  "provenance": "Forvo — native Dari speaker (CC BY-NC-SA 4.0); https://forvo.com/word/%D8%A8%D8%B1%D9%86%D8%AC%DB%8C/"
+ },
+ "e5": {
+  "text": "گوشت",
+  "file": "e5.mp3",
+  "bytes": 12843,
+  "source": "forvo-native",
+  "provenance": "Forvo — native Dari speaker (CC BY-NC-SA 4.0); https://forvo.com/word/%DA%AF%D9%88%D8%B4%D8%AA/"
+ },
+ "e6": {
+  "text": "میوه",
+  "file": "e6.mp3",
+  "bytes": 11115,
+  "source": "forvo-native",
+  "provenance": "Forvo — native Dari speaker (CC BY-NC-SA 4.0); https://forvo.com/word/%D9%85%DB%8C%D9%88%D9%87/"
+ },
+ "e7": {
+  "text": "سیب",
+  "file": "e7.mp3",
+  "bytes": 22612,
+  "source": "iam-native",
+  "provenance": "IAM Afghanistan — Listening Exercise 3.4 (isolated word)"
+ },
+ "e8": {
+  "text": "گرسنه",
+  "file": "e8.mp3",
+  "bytes": 16155,
+  "source": "forvo-native",
+  "provenance": "Forvo — native Dari speaker (CC BY-NC-SA 4.0); https://forvo.com/word/%DA%AF%D8%B1%D8%B3%D9%86%D9%87/"
+ },
+ "e9": {
+  "text": "تشنه",
+  "file": "e9.mp3",
+  "bytes": 16379,
+  "source": "forvo-native",
+  "provenance": "Forvo — native Dari speaker (CC BY-NC-SA 4.0); https://forvo.com/word/%D8%AA%D8%B4%D9%86%D9%87/"
+ },
+ "f1": {
+  "text": "پدر",
+  "file": "f1.mp3",
+  "bytes": 11232,
+  "source": "tts",
+  "provenance": "Microsoft Edge TTS fa-IR-DilaraNeural (synthetic fallback)"
+ },
+ "f2": {
+  "text": "مادر",
+  "file": "f2.mp3",
+  "bytes": 14622,
+  "source": "iam-native",
+  "provenance": "IAM Afghanistan — Cleaning the house (dialogue)"
+ },
+ "f3": {
+  "text": "برادر",
+  "file": "f3.mp3",
+  "bytes": 12555,
+  "source": "forvo-native",
+  "provenance": "Forvo — native Dari speaker (CC BY-NC-SA 4.0); https://forvo.com/word/%D8%A8%D8%B1%D8%A7%D8%AF%D8%B1/"
+ },
+ "f4": {
+  "text": "خواهر",
+  "file": "f4.mp3",
+  "bytes": 11115,
+  "source": "forvo-native",
+  "provenance": "Forvo — native Dari speaker (CC BY-NC-SA 4.0); https://forvo.com/word/%D8%AE%D9%88%D8%A7%D9%87%D8%B1/"
+ },
+ "f5": {
+  "text": "بچه",
+  "file": "f5.mp3",
+  "bytes": 16089,
+  "source": "forvo-native",
+  "provenance": "Forvo — native Dari speaker (CC BY-NC-SA 4.0); https://forvo.com/word/%D8%A8%DA%86%D9%87/"
+ },
+ "f6": {
+  "text": "همسر",
+  "file": "f6.mp3",
+  "bytes": 11547,
+  "source": "forvo-native",
+  "provenance": "Forvo — native Dari speaker (CC BY-NC-SA 4.0); https://forvo.com/word/%D9%87%D9%85%D8%B3%D8%B1/"
+ },
+ "f7": {
+  "text": "خاندان",
+  "file": "f7.mp3",
+  "bytes": 20472,
+  "source": "iam-native",
+  "provenance": "IAM Afghanistan — Shopping (dialogue)"
+ },
+ "f8": {
+  "text": "دختر",
+  "file": "f8.mp3",
+  "bytes": 16443,
+  "source": "forvo-native",
+  "provenance": "Forvo — native Dari speaker (CC BY-NC-SA 4.0); https://forvo.com/word/%D8%AF%D8%AE%D8%AA%D8%B1/"
+ },
  "g1": {
   "text": "سلام",
   "file": "g1.mp3",
@@ -9,16 +135,16 @@
  "g2": {
   "text": "صبح بخیر",
   "file": "g2.mp3",
-  "bytes": 11808,
-  "source": "tts",
-  "provenance": "Microsoft Edge TTS fa-IR-DilaraNeural (synthetic fallback)"
+  "bytes": 17948,
+  "source": "forvo-native",
+  "provenance": "Forvo — native Dari speaker (CC BY-NC-SA 4.0); https://forvo.com/word/%D8%B5%D8%A8%D8%AD%20%D8%A8%D8%AE%DB%8C%D8%B1/"
  },
  "g3": {
   "text": "شب بخیر",
   "file": "g3.mp3",
-  "bytes": 11520,
-  "source": "tts",
-  "provenance": "Microsoft Edge TTS fa-IR-DilaraNeural (synthetic fallback)"
+  "bytes": 6477,
+  "source": "forvo-native",
+  "provenance": "Forvo — native Dari speaker (CC BY-NC-SA 4.0); https://forvo.com/word/%D8%B4%D8%A8%20%D8%A8%D8%AE%DB%8C%D8%B1/"
  },
  "g4": {
   "text": "خداحافظ",
@@ -30,56 +156,14 @@
  "g5": {
   "text": "خوش آمدید",
   "file": "g5.mp3",
-  "bytes": 11520,
-  "source": "tts",
-  "provenance": "Microsoft Edge TTS fa-IR-DilaraNeural (synthetic fallback)"
+  "bytes": 18236,
+  "source": "forvo-native",
+  "provenance": "Forvo — native Dari speaker (CC BY-NC-SA 4.0); https://forvo.com/word/%D8%AE%D9%88%D8%B4%20%D8%A2%D9%85%D8%AF%DB%8C%D8%AF/"
  },
  "g6": {
   "text": "السلام علیکم",
   "file": "g6.mp3",
   "bytes": 13248,
-  "source": "tts",
-  "provenance": "Microsoft Edge TTS fa-IR-DilaraNeural (synthetic fallback)"
- },
- "p1": {
-  "text": "ممنون",
-  "file": "p1.mp3",
-  "bytes": 11232,
-  "source": "tts",
-  "provenance": "Microsoft Edge TTS fa-IR-DilaraNeural (synthetic fallback)"
- },
- "p2": {
-  "text": "خواهش می‌کنم",
-  "file": "p2.mp3",
-  "bytes": 12240,
-  "source": "tts",
-  "provenance": "Microsoft Edge TTS fa-IR-DilaraNeural (synthetic fallback)"
- },
- "p3": {
-  "text": "لطفاً",
-  "file": "p3.mp3",
-  "bytes": 11232,
-  "source": "tts",
-  "provenance": "Microsoft Edge TTS fa-IR-DilaraNeural (synthetic fallback)"
- },
- "p4": {
-  "text": "ببخشید",
-  "file": "p4.mp3",
-  "bytes": 11232,
-  "source": "tts",
-  "provenance": "Microsoft Edge TTS fa-IR-DilaraNeural (synthetic fallback)"
- },
- "p5": {
-  "text": "چشم",
-  "file": "p5.mp3",
-  "bytes": 11232,
-  "source": "tts",
-  "provenance": "Microsoft Edge TTS fa-IR-DilaraNeural (synthetic fallback)"
- },
- "p6": {
-  "text": "زنده باشید",
-  "file": "p6.mp3",
-  "bytes": 11808,
   "source": "tts",
   "provenance": "Microsoft Edge TTS fa-IR-DilaraNeural (synthetic fallback)"
  },
@@ -114,9 +198,9 @@
  "i5": {
   "text": "اسم شما چیست؟",
   "file": "i5.mp3",
-  "bytes": 13680,
-  "source": "tts",
-  "provenance": "Microsoft Edge TTS fa-IR-DilaraNeural (synthetic fallback)"
+  "bytes": 30188,
+  "source": "forvo-native",
+  "provenance": "Forvo — native Dari speaker (CC BY-NC-SA 4.0); https://forvo.com/word/%D8%A7%D8%B3%D9%85%20%D8%B4%D9%85%D8%A7%20%DA%86%DB%8C%D8%B3%D8%AA%D8%9F/"
  },
  "i6": {
   "text": "من بیست ساله هستم",
@@ -142,9 +226,9 @@
  "n3": {
   "text": "سه",
   "file": "n3.mp3",
-  "bytes": 11232,
-  "source": "tts",
-  "provenance": "Microsoft Edge TTS fa-IR-DilaraNeural (synthetic fallback)"
+  "bytes": 15435,
+  "source": "forvo-native",
+  "provenance": "Forvo — native Dari speaker (CC BY-NC-SA 4.0); https://forvo.com/word/%D8%B3%D9%87/"
  },
  "n4": {
   "text": "چهار",
@@ -163,9 +247,9 @@
  "n6": {
   "text": "بله",
   "file": "n6.mp3",
-  "bytes": 11232,
-  "source": "tts",
-  "provenance": "Microsoft Edge TTS fa-IR-DilaraNeural (synthetic fallback)"
+  "bytes": 16155,
+  "source": "forvo-native",
+  "provenance": "Forvo — native Dari speaker (CC BY-NC-SA 4.0); https://forvo.com/word/%D8%A8%D9%84%D9%87/"
  },
  "n7": {
   "text": "نه",
@@ -181,164 +265,45 @@
   "source": "iam-native",
   "provenance": "IAM Afghanistan — Cleaning the house (dialogue)"
  },
- "f1": {
-  "text": "پدر",
-  "file": "f1.mp3",
+ "p1": {
+  "text": "ممنون",
+  "file": "p1.mp3",
   "bytes": 11232,
   "source": "tts",
   "provenance": "Microsoft Edge TTS fa-IR-DilaraNeural (synthetic fallback)"
  },
- "f2": {
-  "text": "مادر",
-  "file": "f2.mp3",
-  "bytes": 14622,
-  "source": "iam-native",
-  "provenance": "IAM Afghanistan — Cleaning the house (dialogue)"
- },
- "f3": {
-  "text": "برادر",
-  "file": "f3.mp3",
-  "bytes": 11232,
+ "p2": {
+  "text": "خواهش می‌کنم",
+  "file": "p2.mp3",
+  "bytes": 12240,
   "source": "tts",
   "provenance": "Microsoft Edge TTS fa-IR-DilaraNeural (synthetic fallback)"
  },
- "f4": {
-  "text": "خواهر",
-  "file": "f4.mp3",
-  "bytes": 11232,
-  "source": "tts",
-  "provenance": "Microsoft Edge TTS fa-IR-DilaraNeural (synthetic fallback)"
+ "p3": {
+  "text": "لطفاً",
+  "file": "p3.mp3",
+  "bytes": 15867,
+  "source": "forvo-native",
+  "provenance": "Forvo — native Dari speaker (CC BY-NC-SA 4.0); https://forvo.com/word/%D9%84%D8%B7%D9%81%D8%A7%D9%8B/"
  },
- "f5": {
-  "text": "بچه",
-  "file": "f5.mp3",
-  "bytes": 11232,
-  "source": "tts",
-  "provenance": "Microsoft Edge TTS fa-IR-DilaraNeural (synthetic fallback)"
+ "p4": {
+  "text": "ببخشید",
+  "file": "p4.mp3",
+  "bytes": 14427,
+  "source": "forvo-native",
+  "provenance": "Forvo — native Dari speaker (CC BY-NC-SA 4.0); https://forvo.com/word/%D8%A8%D8%A8%D8%AE%D8%B4%DB%8C%D8%AF/"
  },
- "f6": {
-  "text": "همسر",
-  "file": "f6.mp3",
-  "bytes": 11232,
-  "source": "tts",
-  "provenance": "Microsoft Edge TTS fa-IR-DilaraNeural (synthetic fallback)"
+ "p5": {
+  "text": "چشم",
+  "file": "p5.mp3",
+  "bytes": 14139,
+  "source": "forvo-native",
+  "provenance": "Forvo — native Dari speaker (CC BY-NC-SA 4.0); https://forvo.com/word/%DA%86%D8%B4%D9%85/"
  },
- "f7": {
-  "text": "خاندان",
-  "file": "f7.mp3",
-  "bytes": 20472,
-  "source": "iam-native",
-  "provenance": "IAM Afghanistan — Shopping (dialogue)"
- },
- "f8": {
-  "text": "دختر",
-  "file": "f8.mp3",
-  "bytes": 11232,
-  "source": "tts",
-  "provenance": "Microsoft Edge TTS fa-IR-DilaraNeural (synthetic fallback)"
- },
- "e1": {
-  "text": "نان",
-  "file": "e1.mp3",
-  "bytes": 24352,
-  "source": "iam-native",
-  "provenance": "IAM Afghanistan — Listening Exercise 1.4 (isolated word)"
- },
- "e2": {
-  "text": "آب",
-  "file": "e2.mp3",
-  "bytes": 21426,
-  "source": "iam-native",
-  "provenance": "IAM Afghanistan — Listening Exercise 1.1 (isolated word)"
- },
- "e3": {
-  "text": "چای",
-  "file": "e3.mp3",
-  "bytes": 17022,
-  "source": "iam-native",
-  "provenance": "IAM Afghanistan — Cooking rice (dialogue)"
- },
- "e4": {
-  "text": "برنجی",
-  "file": "e4.mp3",
-  "bytes": 11232,
-  "source": "tts",
-  "provenance": "Microsoft Edge TTS fa-IR-DilaraNeural (synthetic fallback)"
- },
- "e5": {
-  "text": "گوشت",
-  "file": "e5.mp3",
-  "bytes": 11232,
-  "source": "tts",
-  "provenance": "Microsoft Edge TTS fa-IR-DilaraNeural (synthetic fallback)"
- },
- "e6": {
-  "text": "میوه",
-  "file": "e6.mp3",
-  "bytes": 11232,
-  "source": "tts",
-  "provenance": "Microsoft Edge TTS fa-IR-DilaraNeural (synthetic fallback)"
- },
- "e7": {
-  "text": "سیب",
-  "file": "e7.mp3",
-  "bytes": 22612,
-  "source": "iam-native",
-  "provenance": "IAM Afghanistan — Listening Exercise 3.4 (isolated word)"
- },
- "e8": {
-  "text": "گرسنه",
-  "file": "e8.mp3",
-  "bytes": 11232,
-  "source": "tts",
-  "provenance": "Microsoft Edge TTS fa-IR-DilaraNeural (synthetic fallback)"
- },
- "e9": {
-  "text": "تشنه",
-  "file": "e9.mp3",
-  "bytes": 11232,
-  "source": "tts",
-  "provenance": "Microsoft Edge TTS fa-IR-DilaraNeural (synthetic fallback)"
- },
- "e10": {
-  "text": "نوش جان",
-  "file": "e10.mp3",
-  "bytes": 11232,
-  "source": "tts",
-  "provenance": "Microsoft Edge TTS fa-IR-DilaraNeural (synthetic fallback)"
- },
- "_meta": {
-  "nativeCount": 18,
-  "ttsCount": 86,
-  "iamCredit": "Native Dari audio: International Assistance Mission (IAM) Afghanistan language course, https://www.iam-afghanistan.org — licensed CC BY-NC-SA 3.0. Clips extracted, loudness-normalized, and verified by re-transcription.",
-  "license": "CC BY-NC-SA 3.0",
-  "updatedAt": "2026-12-05"
- },
- "v6a": {
-  "text": "anār",
-  "file": "v6a.mp3",
-  "bytes": 23866,
-  "source": "iam-native",
-  "provenance": "IAM Afghanistan — Listening Exercise 2.1 (isolated word)"
- },
- "v6b": {
-  "text": "limū",
-  "file": "v6b.mp3",
-  "bytes": 29300,
-  "source": "iam-native",
-  "provenance": "IAM Afghanistan — Listening Exercise 6.2 (isolated word)"
- },
- "v8b": {
-  "text": "آرام",
-  "file": "v8b.mp3",
-  "bytes": 11232,
-  "source": "tts",
-  "provenance": "Microsoft Edge TTS fa-IR-DilaraNeural (synthetic fallback)"
- },
- "v9b": {
-  "text": "پادشاه",
-  "file": "v9b.mp3",
-  "bytes": 11232,
+ "p6": {
+  "text": "زنده باشید",
+  "file": "p6.mp3",
+  "bytes": 11808,
   "source": "tts",
   "provenance": "Microsoft Edge TTS fa-IR-DilaraNeural (synthetic fallback)"
  },
@@ -356,6 +321,34 @@
   "source": "iam-native",
   "provenance": "IAM Afghanistan — Litting the heater dialogue (native phrase)"
  },
+ "v10c": {
+  "text": "علم",
+  "file": "v10c.mp3",
+  "bytes": 15579,
+  "source": "forvo-native",
+  "provenance": "Forvo — native Dari speaker (CC BY-NC-SA 4.0); https://forvo.com/word/%D8%B9%D9%84%D9%85/"
+ },
+ "v10d": {
+  "text": "عکس",
+  "file": "v10d.mp3",
+  "bytes": 16155,
+  "source": "forvo-native",
+  "provenance": "Forvo — native Dari speaker (CC BY-NC-SA 4.0); https://forvo.com/word/%D8%B9%DA%A9%D8%B3/"
+ },
+ "v10e": {
+  "text": "قصه",
+  "file": "v10e.mp3",
+  "bytes": 13065,
+  "source": "forvo-native",
+  "provenance": "Forvo — native Dari speaker (CC BY-NC-SA 4.0); https://forvo.com/word/%D9%82%D8%B5%D9%87/"
+ },
+ "v10f": {
+  "text": "قانون",
+  "file": "v10f.mp3",
+  "bytes": 14204,
+  "source": "forvo-native",
+  "provenance": "Forvo — native Dari speaker (CC BY-NC-SA 4.0); https://forvo.com/word/%D9%82%D8%A7%D9%86%D9%88%D9%86/"
+ },
  "v1a": {
   "text": "صبح",
   "file": "v1a.mp3",
@@ -366,37 +359,37 @@
  "v1b": {
   "text": "شب",
   "file": "v1b.mp3",
-  "bytes": 11232,
-  "source": "tts",
-  "provenance": "Microsoft Edge TTS fa-IR-DilaraNeural (synthetic fallback)"
+  "bytes": 16155,
+  "source": "forvo-native",
+  "provenance": "Forvo — native Dari speaker (CC BY-NC-SA 4.0); https://forvo.com/word/%D8%B4%D8%A8/"
  },
  "v1c": {
   "text": "فردا",
   "file": "v1c.mp3",
-  "bytes": 11232,
-  "source": "tts",
-  "provenance": "Microsoft Edge TTS fa-IR-DilaraNeural (synthetic fallback)"
+  "bytes": 16155,
+  "source": "forvo-native",
+  "provenance": "Forvo — native Dari speaker (CC BY-NC-SA 4.0); https://forvo.com/word/%D9%81%D8%B1%D8%AF%D8%A7/"
  },
  "v1d": {
   "text": "زمین",
   "file": "v1d.mp3",
-  "bytes": 11232,
-  "source": "tts",
-  "provenance": "Microsoft Edge TTS fa-IR-DilaraNeural (synthetic fallback)"
+  "bytes": 14715,
+  "source": "forvo-native",
+  "provenance": "Forvo — native Dari speaker (CC BY-NC-SA 4.0); https://forvo.com/word/%D8%B2%D9%85%DB%8C%D9%86/"
  },
  "v1e": {
   "text": "باغ",
   "file": "v1e.mp3",
-  "bytes": 11232,
-  "source": "tts",
-  "provenance": "Microsoft Edge TTS fa-IR-DilaraNeural (synthetic fallback)"
+  "bytes": 11835,
+  "source": "forvo-native",
+  "provenance": "Forvo — native Dari speaker (CC BY-NC-SA 4.0); https://forvo.com/word/%D8%A8%D8%A7%D8%BA/"
  },
  "v1f": {
   "text": "مرکز",
   "file": "v1f.mp3",
-  "bytes": 11232,
-  "source": "tts",
-  "provenance": "Microsoft Edge TTS fa-IR-DilaraNeural (synthetic fallback)"
+  "bytes": 16155,
+  "source": "forvo-native",
+  "provenance": "Forvo — native Dari speaker (CC BY-NC-SA 4.0); https://forvo.com/word/%D9%85%D8%B1%DA%A9%D8%B2/"
  },
  "v2a": {
   "text": "زرد",
@@ -408,37 +401,37 @@
  "v2b": {
   "text": "سرخ",
   "file": "v2b.mp3",
-  "bytes": 11232,
-  "source": "tts",
-  "provenance": "Microsoft Edge TTS fa-IR-DilaraNeural (synthetic fallback)"
+  "bytes": 16090,
+  "source": "forvo-native",
+  "provenance": "Forvo — native Dari speaker (CC BY-NC-SA 4.0); https://forvo.com/word/%D8%B3%D8%B1%D8%AE/"
  },
  "v2c": {
   "text": "سیاه",
   "file": "v2c.mp3",
-  "bytes": 11232,
-  "source": "tts",
-  "provenance": "Microsoft Edge TTS fa-IR-DilaraNeural (synthetic fallback)"
+  "bytes": 16155,
+  "source": "forvo-native",
+  "provenance": "Forvo — native Dari speaker (CC BY-NC-SA 4.0); https://forvo.com/word/%D8%B3%DB%8C%D8%A7%D9%87/"
  },
  "v2d": {
   "text": "آب",
   "file": "v2d.mp3",
-  "bytes": 11232,
-  "source": "tts",
-  "provenance": "Microsoft Edge TTS fa-IR-DilaraNeural (synthetic fallback)"
+  "bytes": 15945,
+  "source": "forvo-native",
+  "provenance": "Forvo — native Dari speaker (CC BY-NC-SA 4.0); https://forvo.com/word/%D8%A2%D8%A8/"
  },
  "v2e": {
   "text": "باد",
   "file": "v2e.mp3",
-  "bytes": 11232,
-  "source": "tts",
-  "provenance": "Microsoft Edge TTS fa-IR-DilaraNeural (synthetic fallback)"
+  "bytes": 15811,
+  "source": "forvo-native",
+  "provenance": "Forvo — native Dari speaker (CC BY-NC-SA 4.0); https://forvo.com/word/%D8%A8%D8%A7%D8%AF/"
  },
  "v2f": {
   "text": "کوه",
   "file": "v2f.mp3",
-  "bytes": 11232,
-  "source": "tts",
-  "provenance": "Microsoft Edge TTS fa-IR-DilaraNeural (synthetic fallback)"
+  "bytes": 9819,
+  "source": "forvo-native",
+  "provenance": "Forvo — native Dari speaker (CC BY-NC-SA 4.0); https://forvo.com/word/%DA%A9%D9%88%D9%87/"
  },
  "v3a": {
   "text": "کتابچه",
@@ -450,37 +443,37 @@
  "v3b": {
   "text": "پرده",
   "file": "v3b.mp3",
-  "bytes": 11232,
-  "source": "tts",
-  "provenance": "Microsoft Edge TTS fa-IR-DilaraNeural (synthetic fallback)"
+  "bytes": 17395,
+  "source": "forvo-native",
+  "provenance": "Forvo — native Dari speaker (CC BY-NC-SA 4.0); https://forvo.com/word/%D9%BE%D8%B1%D8%AF%D9%87/"
  },
  "v3c": {
   "text": "شیشه",
   "file": "v3c.mp3",
-  "bytes": 11232,
-  "source": "tts",
-  "provenance": "Microsoft Edge TTS fa-IR-DilaraNeural (synthetic fallback)"
+  "bytes": 10395,
+  "source": "forvo-native",
+  "provenance": "Forvo — native Dari speaker (CC BY-NC-SA 4.0); https://forvo.com/word/%D8%B4%DB%8C%D8%B4%D9%87/"
  },
  "v3d": {
   "text": "کامپیوتر",
   "file": "v3d.mp3",
-  "bytes": 12096,
-  "source": "tts",
-  "provenance": "Microsoft Edge TTS fa-IR-DilaraNeural (synthetic fallback)"
+  "bytes": 16443,
+  "source": "forvo-native",
+  "provenance": "Forvo — native Dari speaker (CC BY-NC-SA 4.0); https://forvo.com/word/%DA%A9%D8%A7%D9%85%D9%BE%DB%8C%D9%88%D8%AA%D8%B1/"
  },
  "v3e": {
   "text": "دست",
   "file": "v3e.mp3",
-  "bytes": 11232,
-  "source": "tts",
-  "provenance": "Microsoft Edge TTS fa-IR-DilaraNeural (synthetic fallback)"
+  "bytes": 16443,
+  "source": "forvo-native",
+  "provenance": "Forvo — native Dari speaker (CC BY-NC-SA 4.0); https://forvo.com/word/%D8%AF%D8%B3%D8%AA/"
  },
  "v3f": {
   "text": "سنگ",
   "file": "v3f.mp3",
-  "bytes": 11232,
-  "source": "tts",
-  "provenance": "Microsoft Edge TTS fa-IR-DilaraNeural (synthetic fallback)"
+  "bytes": 16443,
+  "source": "forvo-native",
+  "provenance": "Forvo — native Dari speaker (CC BY-NC-SA 4.0); https://forvo.com/word/%D8%B3%D9%86%DA%AF/"
  },
  "v4a": {
   "text": "تنبل",
@@ -492,37 +485,37 @@
  "v4b": {
   "text": "هوشیار",
   "file": "v4b.mp3",
-  "bytes": 11232,
-  "source": "tts",
-  "provenance": "Microsoft Edge TTS fa-IR-DilaraNeural (synthetic fallback)"
+  "bytes": 12908,
+  "source": "forvo-native",
+  "provenance": "Forvo — native Dari speaker (CC BY-NC-SA 4.0); https://forvo.com/word/%D9%87%D9%88%D8%B4%DB%8C%D8%A7%D8%B1/"
  },
  "v4c": {
   "text": "خاموش",
   "file": "v4c.mp3",
-  "bytes": 11232,
-  "source": "tts",
-  "provenance": "Microsoft Edge TTS fa-IR-DilaraNeural (synthetic fallback)"
+  "bytes": 16155,
+  "source": "forvo-native",
+  "provenance": "Forvo — native Dari speaker (CC BY-NC-SA 4.0); https://forvo.com/word/%D8%AE%D8%A7%D9%85%D9%88%D8%B4/"
  },
  "v4d": {
   "text": "خوشبخت",
   "file": "v4d.mp3",
-  "bytes": 11232,
-  "source": "tts",
-  "provenance": "Microsoft Edge TTS fa-IR-DilaraNeural (synthetic fallback)"
+  "bytes": 16089,
+  "source": "forvo-native",
+  "provenance": "Forvo — native Dari speaker (CC BY-NC-SA 4.0); https://forvo.com/word/%D8%AE%D9%88%D8%B4%D8%A8%D8%AE%D8%AA/"
  },
  "v4e": {
   "text": "غمگین",
   "file": "v4e.mp3",
-  "bytes": 11232,
-  "source": "tts",
-  "provenance": "Microsoft Edge TTS fa-IR-DilaraNeural (synthetic fallback)"
+  "bytes": 16076,
+  "source": "forvo-native",
+  "provenance": "Forvo — native Dari speaker (CC BY-NC-SA 4.0); https://forvo.com/word/%D8%BA%D9%85%DA%AF%DB%8C%D9%86/"
  },
  "v4f": {
   "text": "احترام",
   "file": "v4f.mp3",
-  "bytes": 11232,
-  "source": "tts",
-  "provenance": "Microsoft Edge TTS fa-IR-DilaraNeural (synthetic fallback)"
+  "bytes": 11835,
+  "source": "forvo-native",
+  "provenance": "Forvo — native Dari speaker (CC BY-NC-SA 4.0); https://forvo.com/word/%D8%A7%D8%AD%D8%AA%D8%B1%D8%A7%D9%85/"
  },
  "v5a": {
   "text": "آرد",
@@ -534,65 +527,79 @@
  "v5b": {
   "text": "آش",
   "file": "v5b.mp3",
-  "bytes": 11232,
-  "source": "tts",
-  "provenance": "Microsoft Edge TTS fa-IR-DilaraNeural (synthetic fallback)"
+  "bytes": 16155,
+  "source": "forvo-native",
+  "provenance": "Forvo — native Dari speaker (CC BY-NC-SA 4.0); https://forvo.com/word/%D8%A2%D8%B4/"
  },
  "v5c": {
   "text": "آلو",
   "file": "v5c.mp3",
-  "bytes": 11232,
-  "source": "tts",
-  "provenance": "Microsoft Edge TTS fa-IR-DilaraNeural (synthetic fallback)"
+  "bytes": 16076,
+  "source": "forvo-native",
+  "provenance": "Forvo — native Dari speaker (CC BY-NC-SA 4.0); https://forvo.com/word/%D8%A2%D9%84%D9%88/"
  },
  "v5d": {
   "text": "خرما",
   "file": "v5d.mp3",
-  "bytes": 11232,
-  "source": "tts",
-  "provenance": "Microsoft Edge TTS fa-IR-DilaraNeural (synthetic fallback)"
+  "bytes": 16443,
+  "source": "forvo-native",
+  "provenance": "Forvo — native Dari speaker (CC BY-NC-SA 4.0); https://forvo.com/word/%D8%AE%D8%B1%D9%85%D8%A7/"
  },
  "v5e": {
   "text": "پیاز",
   "file": "v5e.mp3",
-  "bytes": 11232,
-  "source": "tts",
-  "provenance": "Microsoft Edge TTS fa-IR-DilaraNeural (synthetic fallback)"
+  "bytes": 16155,
+  "source": "forvo-native",
+  "provenance": "Forvo — native Dari speaker (CC BY-NC-SA 4.0); https://forvo.com/word/%D9%BE%DB%8C%D8%A7%D8%B2/"
  },
  "v5f": {
   "text": "گیلاس",
   "file": "v5f.mp3",
-  "bytes": 11232,
-  "source": "tts",
-  "provenance": "Microsoft Edge TTS fa-IR-DilaraNeural (synthetic fallback)"
+  "bytes": 16155,
+  "source": "forvo-native",
+  "provenance": "Forvo — native Dari speaker (CC BY-NC-SA 4.0); https://forvo.com/word/%DA%AF%DB%8C%D9%84%D8%A7%D8%B3/"
+ },
+ "v6a": {
+  "text": "anār",
+  "file": "v6a.mp3",
+  "bytes": 23866,
+  "source": "iam-native",
+  "provenance": "IAM Afghanistan — Listening Exercise 2.1 (isolated word)"
+ },
+ "v6b": {
+  "text": "limū",
+  "file": "v6b.mp3",
+  "bytes": 29300,
+  "source": "iam-native",
+  "provenance": "IAM Afghanistan — Listening Exercise 6.2 (isolated word)"
  },
  "v6c": {
   "text": "کله",
   "file": "v6c.mp3",
-  "bytes": 11232,
-  "source": "tts",
-  "provenance": "Microsoft Edge TTS fa-IR-DilaraNeural (synthetic fallback)"
+  "bytes": 10827,
+  "source": "forvo-native",
+  "provenance": "Forvo — native Dari speaker (CC BY-NC-SA 4.0); https://forvo.com/word/%DA%A9%D9%84%D9%87/"
  },
  "v6d": {
   "text": "سرکه",
   "file": "v6d.mp3",
-  "bytes": 11232,
-  "source": "tts",
-  "provenance": "Microsoft Edge TTS fa-IR-DilaraNeural (synthetic fallback)"
+  "bytes": 16099,
+  "source": "forvo-native",
+  "provenance": "Forvo — native Dari speaker (CC BY-NC-SA 4.0); https://forvo.com/word/%D8%B3%D8%B1%DA%A9%D9%87/"
  },
  "v6e": {
   "text": "مرچ",
   "file": "v6e.mp3",
-  "bytes": 11232,
-  "source": "tts",
-  "provenance": "Microsoft Edge TTS fa-IR-DilaraNeural (synthetic fallback)"
+  "bytes": 15579,
+  "source": "forvo-native",
+  "provenance": "Forvo — native Dari speaker (CC BY-NC-SA 4.0); https://forvo.com/word/%D9%85%D8%B1%DA%86/"
  },
  "v6f": {
   "text": "بوره",
   "file": "v6f.mp3",
-  "bytes": 11232,
-  "source": "tts",
-  "provenance": "Microsoft Edge TTS fa-IR-DilaraNeural (synthetic fallback)"
+  "bytes": 16220,
+  "source": "forvo-native",
+  "provenance": "Forvo — native Dari speaker (CC BY-NC-SA 4.0); https://forvo.com/word/%D8%A8%D9%88%D8%B1%D9%87/"
  },
  "v7a": {
   "text": "مکتب",
@@ -604,16 +611,16 @@
  "v7b": {
   "text": "چاه",
   "file": "v7b.mp3",
-  "bytes": 11232,
-  "source": "tts",
-  "provenance": "Microsoft Edge TTS fa-IR-DilaraNeural (synthetic fallback)"
+  "bytes": 10395,
+  "source": "forvo-native",
+  "provenance": "Forvo — native Dari speaker (CC BY-NC-SA 4.0); https://forvo.com/word/%DA%86%D8%A7%D9%87/"
  },
  "v7c": {
   "text": "کشور",
   "file": "v7c.mp3",
-  "bytes": 11232,
-  "source": "tts",
-  "provenance": "Microsoft Edge TTS fa-IR-DilaraNeural (synthetic fallback)"
+  "bytes": 16089,
+  "source": "forvo-native",
+  "provenance": "Forvo — native Dari speaker (CC BY-NC-SA 4.0); https://forvo.com/word/%DA%A9%D8%B4%D9%88%D8%B1/"
  },
  "v7d": {
   "text": "سرک",
@@ -625,16 +632,16 @@
  "v7e": {
   "text": "کابل",
   "file": "v7e.mp3",
-  "bytes": 11232,
-  "source": "tts",
-  "provenance": "Microsoft Edge TTS fa-IR-DilaraNeural (synthetic fallback)"
+  "bytes": 13289,
+  "source": "forvo-native",
+  "provenance": "Forvo — native Dari speaker (CC BY-NC-SA 4.0); https://forvo.com/word/%DA%A9%D8%A7%D8%A8%D9%84/"
  },
  "v7f": {
   "text": "ایران",
   "file": "v7f.mp3",
-  "bytes": 11232,
-  "source": "tts",
-  "provenance": "Microsoft Edge TTS fa-IR-DilaraNeural (synthetic fallback)"
+  "bytes": 16379,
+  "source": "forvo-native",
+  "provenance": "Forvo — native Dari speaker (CC BY-NC-SA 4.0); https://forvo.com/word/%D8%A7%DB%8C%D8%B1%D8%A7%D9%86/"
  },
  "v8a": {
   "text": "قوی",
@@ -643,33 +650,40 @@
   "source": "tts",
   "provenance": "Microsoft Edge TTS fa-IR-DilaraNeural (synthetic fallback)"
  },
+ "v8b": {
+  "text": "آرام",
+  "file": "v8b.mp3",
+  "bytes": 16377,
+  "source": "forvo-native",
+  "provenance": "Forvo — native Dari speaker (CC BY-NC-SA 4.0); https://forvo.com/word/%D8%A2%D8%B1%D8%A7%D9%85/"
+ },
  "v8c": {
   "text": "کثیف",
   "file": "v8c.mp3",
-  "bytes": 11232,
-  "source": "tts",
-  "provenance": "Microsoft Edge TTS fa-IR-DilaraNeural (synthetic fallback)"
+  "bytes": 16443,
+  "source": "forvo-native",
+  "provenance": "Forvo — native Dari speaker (CC BY-NC-SA 4.0); https://forvo.com/word/%DA%A9%D8%AB%DB%8C%D9%81/"
  },
  "v8d": {
   "text": "کوتاه",
   "file": "v8d.mp3",
-  "bytes": 11232,
-  "source": "tts",
-  "provenance": "Microsoft Edge TTS fa-IR-DilaraNeural (synthetic fallback)"
+  "bytes": 16155,
+  "source": "forvo-native",
+  "provenance": "Forvo — native Dari speaker (CC BY-NC-SA 4.0); https://forvo.com/word/%DA%A9%D9%88%D8%AA%D8%A7%D9%87/"
  },
  "v8e": {
   "text": "بسیار",
   "file": "v8e.mp3",
-  "bytes": 11232,
-  "source": "tts",
-  "provenance": "Microsoft Edge TTS fa-IR-DilaraNeural (synthetic fallback)"
+  "bytes": 16443,
+  "source": "forvo-native",
+  "provenance": "Forvo — native Dari speaker (CC BY-NC-SA 4.0); https://forvo.com/word/%D8%A8%D8%B3%DB%8C%D8%A7%D8%B1/"
  },
  "v8f": {
   "text": "عجیب",
   "file": "v8f.mp3",
-  "bytes": 11232,
-  "source": "tts",
-  "provenance": "Microsoft Edge TTS fa-IR-DilaraNeural (synthetic fallback)"
+  "bytes": 15811,
+  "source": "forvo-native",
+  "provenance": "Forvo — native Dari speaker (CC BY-NC-SA 4.0); https://forvo.com/word/%D8%B9%D8%AC%DB%8C%D8%A8/"
  },
  "v9a": {
   "text": "آشپز",
@@ -678,60 +692,48 @@
   "source": "tts",
   "provenance": "Microsoft Edge TTS fa-IR-DilaraNeural (synthetic fallback)"
  },
+ "v9b": {
+  "text": "پادشاه",
+  "file": "v9b.mp3",
+  "bytes": 15657,
+  "source": "forvo-native",
+  "provenance": "Forvo — native Dari speaker (CC BY-NC-SA 4.0); https://forvo.com/word/%D9%BE%D8%A7%D8%AF%D8%B4%D8%A7%D9%87/"
+ },
  "v9c": {
   "text": "پولیس",
   "file": "v9c.mp3",
-  "bytes": 11232,
-  "source": "tts",
-  "provenance": "Microsoft Edge TTS fa-IR-DilaraNeural (synthetic fallback)"
+  "bytes": 15723,
+  "source": "forvo-native",
+  "provenance": "Forvo — native Dari speaker (CC BY-NC-SA 4.0); https://forvo.com/word/%D9%BE%D9%88%D9%84%DB%8C%D8%B3/"
  },
  "v9d": {
   "text": "یتیم",
   "file": "v9d.mp3",
-  "bytes": 11232,
-  "source": "tts",
-  "provenance": "Microsoft Edge TTS fa-IR-DilaraNeural (synthetic fallback)"
+  "bytes": 14217,
+  "source": "forvo-native",
+  "provenance": "Forvo — native Dari speaker (CC BY-NC-SA 4.0); https://forvo.com/word/%DB%8C%D8%AA%DB%8C%D9%85/"
  },
  "v9e": {
   "text": "کس",
   "file": "v9e.mp3",
-  "bytes": 11232,
-  "source": "tts",
-  "provenance": "Microsoft Edge TTS fa-IR-DilaraNeural (synthetic fallback)"
+  "bytes": 15082,
+  "source": "forvo-native",
+  "provenance": "Forvo — native Dari speaker (CC BY-NC-SA 4.0); https://forvo.com/word/%DA%A9%D8%B3/"
  },
  "v9f": {
   "text": "او",
   "file": "v9f.mp3",
-  "bytes": 11232,
-  "source": "tts",
-  "provenance": "Microsoft Edge TTS fa-IR-DilaraNeural (synthetic fallback)"
+  "bytes": 13065,
+  "source": "forvo-native",
+  "provenance": "Forvo — native Dari speaker (CC BY-NC-SA 4.0); https://forvo.com/word/%D8%A7%D9%88/"
  },
- "v10c": {
-  "text": "علم",
-  "file": "v10c.mp3",
-  "bytes": 11232,
-  "source": "tts",
-  "provenance": "Microsoft Edge TTS fa-IR-DilaraNeural (synthetic fallback)"
- },
- "v10d": {
-  "text": "عکس",
-  "file": "v10d.mp3",
-  "bytes": 11232,
-  "source": "tts",
-  "provenance": "Microsoft Edge TTS fa-IR-DilaraNeural (synthetic fallback)"
- },
- "v10e": {
-  "text": "قصه",
-  "file": "v10e.mp3",
-  "bytes": 11232,
-  "source": "tts",
-  "provenance": "Microsoft Edge TTS fa-IR-DilaraNeural (synthetic fallback)"
- },
- "v10f": {
-  "text": "قانون",
-  "file": "v10f.mp3",
-  "bytes": 11232,
-  "source": "tts",
-  "provenance": "Microsoft Edge TTS fa-IR-DilaraNeural (synthetic fallback)"
+ "_meta": {
+  "nativeCount": 85,
+  "ttsCount": 19,
+  "iamCredit": "Native Dari audio: International Assistance Mission (IAM) Afghanistan language course, https://www.iam-afghanistan.org — licensed CC BY-NC-SA 3.0. Clips extracted, loudness-normalized, and verified by re-transcription.",
+  "license": "CC BY-NC-SA (IAM clips 3.0; Forvo clips 4.0)",
+  "forvoCredit": "Native Dari audio: Forvo — native speaker recordings, https://forvo.com/languages/prs/ — licensed CC BY-NC-SA 4.0. Each clip's speaker is credited on its Forvo word page (see provenance URL). Loudness-normalized to match bundled audio.",
+  "updatedAt": "2026-12-09",
+  "forvoCount": 67
  }
 }

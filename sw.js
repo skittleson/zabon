@@ -1,5 +1,5 @@
 // Zabon service worker — offline-first for app shell + audio.
-var CACHE = "zabon-v1";
+var CACHE = "zabon-v2";
 var SHELL = ["./", "./index.html", "./styles.css", "./app.js", "./speech.js", "./lessons.js", "./manifest.json"];
 
 self.addEventListener("install", function (e) {

@@ -463,6 +463,16 @@ html[data-theme="light"] {
 
 .profile-breakdown { margin: var(--space-md) 0; }
 
+.audio-credit {
+  margin: var(--space-lg) 0 0;
+  font-size: var(--text-xs);
+  color: var(--color-muted);
+  text-align: center;
+  line-height: 1.4;
+}
+.audio-credit a { color: var(--color-accent); text-decoration: none; }
+.audio-credit a:hover { text-decoration: underline; }
+
 .profile-row {
   display: flex;
   justify-content: space-between;
