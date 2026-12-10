@@ -183,7 +183,9 @@ Rules:
 
 1. **Home** (`#screen-home`): app title "زبان — Zabon", stats row (XP, day
     streak, ✓ completed count), a Profile button, then one card per lesson:
-    level badge, title, dariTitle, description, completion checkmark if done.
+    level badge, title, dariTitle, description, completion checkmark if done, or
+    a "graded/total" chip (e.g. "2/6") while partially done (counts only
+    thumbs-graded items; "skipped" alone doesn't count).
     Clicking a card starts the lesson.
 2. **Lesson** (`#screen-lesson`): top bar = ✕ back (confirm-free, abandons
     attempt), progress bar (item index / total). The prompt card shows the item
@@ -191,8 +193,9 @@ Rules:
     (`Speech.playItem`: bundled MP3 first, TTS fallback). Buttons: 🔊 Listen
     (replay), 👍 **Got it** (+10 XP), 👎 **Need work** (0 XP, word re-presented
     ~2 cards later, max twice), **Skip** (no feedback, no XP, records "skipped"
-    only if not already graded). Tapping a thumb reveals the feedback card and
-    a **Continue** button advances.
+    only if not already graded; the item re-queues at the END — the lesson
+    completes only once every item has been thumbs-graded at least once). Tapping
+    a thumb reveals the feedback card and a **Continue** button advances.
 3. **Profile** (`#screen-profile`): XP, day streak, lessons completed, per-item
     breakdown (Mastered / Need work / Skipped / Not tried), and a
     "Reset all progress" button with confirmation (clears `zabon.v1`).

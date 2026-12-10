@@ -179,6 +179,18 @@
           '<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>';
         check.setAttribute("aria-label", "Completed");
         card.appendChild(check);
+      } else {
+        var graded = 0;
+        lesson.items.forEach(function (it) {
+          if (typeof state.itemProgress[it.id] === "object") graded++;
+        });
+        if (graded > 0) {
+          var prog = document.createElement("div");
+          prog.className = "lesson-progress";
+          prog.textContent = graded + "/" + lesson.items.length;
+          prog.setAttribute("aria-label", "In progress — " + graded + " of " + lesson.items.length + " graded");
+          card.appendChild(prog);
+        }
       }
 
       card.addEventListener("click", function () {
@@ -336,6 +348,8 @@
       attempt.requeues[item.id] = (attempt.requeues[item.id] || 0) + 1;
       var pos = Math.min(attempt.queue.length, 2);
       attempt.queue.splice(pos, 0, item);
+    } else if (attempt.pendingGrade === "skip") {
+      attempt.queue.push(item);
     }
     attempt.pendingGrade = null;
     if (attempt.queue.length === 0) {
@@ -382,6 +396,7 @@
       if (!attempt) return;
       var item = attempt.queue[0];
       markSkipped(item.id);
+      attempt.pendingGrade = "skip";
       advance();
     });
     $("btn-continue").addEventListener("click", function () {

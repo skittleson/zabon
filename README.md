@@ -12,7 +12,9 @@ tap whether you got it. No microphone, no recording — the app never listens.
    text-to-speech (`fa-IR`) as fallback.
 3. Tap 👍 **Got it** (+10 XP) or 👎 **Need work** (0 XP — the word comes back
    a couple of cards later, up to twice) to reveal the feedback card, then tap
-   **Continue**. **Skip** moves on with no feedback and no XP.
+   **Continue**. **Skip** has no feedback and no XP, and the word comes back at
+   the end of the lesson — a lesson completes only once every item has been
+   graded 👍/👎 at least once.
 4. Keep your daily streak. Per-item progress (Mastered / Need work / Skipped /
    Not tried) and XP are tracked in `localStorage`; the Profile screen shows the
    breakdown and a "Reset all progress" button.

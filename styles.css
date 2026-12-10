@@ -226,6 +226,14 @@ html[data-theme="light"] {
   margin-top: var(--space-3xs);
 }
 
+.lesson-progress {
+  align-self: center;
+  font-size: var(--text-xs);
+  color: var(--color-muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
 .lesson-check {
   flex-shrink: 0;
   color: var(--color-good);
